@@ -1,0 +1,40 @@
+name: release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: wasm-opt
+        run: npm install -g binaryen
+
+      - name: plugin-pack
+        run: |
+          REV=$(grep -o 'rev = "[0-9a-f]*"' Cargo.toml | head -1 | cut -d'"' -f2)
+          cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev "$REV" plugin-pack
+
+      - name: Build
+        run: plugin-pack */ --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: dist/*.wasm
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.wasm --clobber
