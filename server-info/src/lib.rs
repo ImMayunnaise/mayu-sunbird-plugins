@@ -31,6 +31,7 @@ use sunbird::plugin::{
       ButtonStyle,
       Choice,
       Component,
+      Image,
       MenuTarget,
       MessageAction,
       Mounted,
@@ -137,6 +138,9 @@ struct Role {
 
 struct Data {
    name:     String,
+   icon:     Option<String>,
+   members:  String,
+   owner_avatar: Option<String>,
    info:     Vec<(String, String)>,
    roles:    Vec<Role>,
    guild_id: u64,
@@ -223,6 +227,22 @@ async fn user_name(user_id: u64) -> Option<String> {
       (None, Some(u)) => Some(format!("@{u}")),
       (Some(g), None) => Some(g),
       _ => None,
+   }
+}
+
+/// The owner's avatar on Discord's CDN, or Discord's default one.
+async fn user_avatar(user_id: u64) -> String {
+   let hash = sql(
+      "SELECT json_extract(CAST(v AS TEXT), '$.avatar') FROM users WHERE k = ? LIMIT 1".to_owned(),
+      vec![pad(user_id)],
+   )
+   .await
+   .ok()
+   .and_then(|rows| first(&rows, 0))
+   .filter(|h| !h.is_empty());
+   match hash {
+      Some(hash) => format!("https://cdn.discordapp.com/avatars/{user_id}/{hash}.png?size=64"),
+      None => format!("https://cdn.discordapp.com/embed/avatars/{}.png", (user_id >> 22) % 6),
    }
 }
 
@@ -345,6 +365,10 @@ async fn load(guild_id: u64) -> Result<Data, String> {
       user_name(owner).await.unwrap_or_else(|| owner.to_string())
    };
    info.push(("Server Owner".to_owned(), owner_label));
+   let owner_avatar = if owner == 0 { None } else { Some(user_avatar(owner).await) };
+   let icon = text_of(field(guild, "icon"))
+      .or_else(|| cached.as_ref().and_then(|g| text_of(field(g, "icon"))))
+      .map(|hash| format!("https://cdn.discordapp.com/icons/{guild_id}/{hash}.png?size=128"));
    info.push(("Created At".to_owned(), date(snowflake_ms(guild_id))));
    let joined = member
       .as_ref()
@@ -446,8 +470,16 @@ async fn load(guild_id: u64) -> Result<Data, String> {
       info.push(("Features".to_owned(), features.join(", ")));
    }
 
+   let members_line = info
+      .iter()
+      .find(|(l, _)| l == "Members")
+      .map(|(_, v)| format!("{v} members"))
+      .unwrap_or_default();
    Ok(Data {
       name,
+      icon,
+      members: members_line,
+      owner_avatar,
       info,
       selected: roles.first().map(|r| r.id).unwrap_or(guild_id),
       roles,
@@ -499,6 +531,14 @@ fn text(value: &str, style: TextStyle, color: Option<u32>) -> Option<Node> {
    }))
 }
 
+fn image(url: &str, size: u32) -> Option<Node> {
+   node(0, Component::Image(Image {
+      url:    url.to_owned(),
+      width:  size,
+      height: size,
+   }))
+}
+
 fn tab_button(tag: Hook, label: &str, active: bool) -> Component {
    let _ = tag;
    Component::Button(Button {
@@ -529,7 +569,18 @@ fn build(tab: Tab, data: &Data) -> Vec<Node> {
                   if let Some(t) = text(label, TextStyle::Label, None) {
                      cell.insert(&t, None);
                   }
-                  if let Some(t) = text(value, TextStyle::Body, None) {
+                  let avatar = if label == "Server Owner" { data.owner_avatar.as_deref() } else { None };
+                  if let Some(url) = avatar
+                     && let Some(line) = node(0, Component::Row(stack(Space::Sm, Align::Center, false)))
+                  {
+                     if let Some(img) = image(url, 20) {
+                        line.insert(&img, None);
+                     }
+                     if let Some(t) = text(value, TextStyle::Body, None) {
+                        line.insert(&t, None);
+                     }
+                     cell.insert(&line, None);
+                  } else if let Some(t) = text(value, TextStyle::Body, None) {
                      cell.insert(&t, None);
                   }
                   grid.insert(&cell, None);
@@ -621,6 +672,26 @@ fn copy_text(data: &Data) -> String {
 fn open_for(data: Data) -> Result<(), String> {
    let root = node(u32::from(Hook::Dialog), Component::Column(stack(Space::Md, Align::Stretch, false)))
       .ok_or("root")?;
+   // Header: the server's icon, name and member count
+   if let Some(head) = node(0, Component::Row(stack(Space::Md, Align::Center, false))) {
+      if let Some(url) = &data.icon
+         && let Some(img) = image(url, 56)
+      {
+         head.insert(&img, None);
+      }
+      if let Some(lines) = node(0, Component::Column(stack(Space::Xs, Align::Start, false))) {
+         if let Some(t) = text(&data.name, TextStyle::Heading, None) {
+            lines.insert(&t, None);
+         }
+         if !data.members.is_empty()
+            && let Some(t) = text(&data.members, TextStyle::Muted, None)
+         {
+            lines.insert(&t, None);
+         }
+         head.insert(&lines, None);
+      }
+      root.insert(&head, None);
+   }
    let bar = node(0, Component::Row(stack(Space::Sm, Align::Center, true))).ok_or("bar")?;
    let tabs = TABS.map(|(hook, label, tab)| {
       Node::create(u32::from(hook), &tab_button(hook, label, tab == Tab::Info))
@@ -672,7 +743,7 @@ struct ServerInfo;
    grants: [gateway, discord_read],
    tags: Hook,
    description: "Right click a server: its details and every role's permissions",
-   version: "1.1.0",
+   version: "1.2.0",
    author: "Mayu",
 )]
 impl Plugin for ServerInfo {
