@@ -2,6 +2,10 @@
 
 Right click a server in your server list and pick **Server Info**.
 
+![Server Info tab](screenshots/server-info.png)
+
+![Roles & Permissions tab](screenshots/roles-permissions.png)
+
 **Server Info tab:** owner, creation date, the date you joined, members (and how
 many are online), boosts and level, vanity link, verification level, locale,
 NSFW level, channels, categories, roles, emojis and stickers, server ID,

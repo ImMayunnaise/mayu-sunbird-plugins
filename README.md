@@ -6,6 +6,12 @@ Plugins for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix
 |---|---|
 | [Server Info](server-info) | Right click a server: its details and every role's permissions |
 
+## Preview
+
+**Server Info**
+
+![Server Info](server-info/screenshots/server-info.png)
+
 ## Install
 
 1. Download the plugin's `.wasm` from [Releases](../../releases).
