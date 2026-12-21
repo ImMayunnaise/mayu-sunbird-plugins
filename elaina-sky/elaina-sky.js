@@ -1,0 +1,134 @@
+// @description Makes the Elaina - Ashen Wanderer theme's accent follow the sky: gold at sunset, violet at dusk, blue at night, pink at dawn
+// @version 1.0.0
+// @author Mayu
+// @platform desktop
+// @min-sunbird 0.8.6
+
+// Hours where the sky changes, the same as the theme's background.
+// Between two of them the accent blends smoothly.
+const settings = phoenix.settings.define({
+  enabled: {
+    type: "switch",
+    title: "Follow the sky",
+    description: "Turn off to keep the accent you picked in the theme's settings",
+    default: true,
+  },
+  sunset: { type: "color", title: "Sunset (18:30)", default: "#f0a070" },
+  dusk: { type: "color", title: "Dusk (20:00)", default: "#8a76f2" },
+  night: { type: "color", title: "Night (22:00 to 05:00)", default: "#6f86f0" },
+  dawn: { type: "color", title: "Dawn (07:00)", default: "#f08ab8" },
+  day: { type: "color", title: "Day (09:30 to 16:30)", default: "#78a8f0" },
+  restore: {
+    type: "button",
+    title: "Put back the theme's violet",
+    onPress() {
+      settings.enabled = false;
+      setAccent("#8a76f2");
+      phoenix.ui.toast("Accent back to violet");
+    },
+  },
+});
+
+const PARAM = "accent";
+const DEFAULT = "#8a76f2";
+
+// Fixed hours for the theme's own "Time of day" setting.
+const FIXED = { sunset: 18.5, dusk: 20, night: 0, dawn: 6.2, day: 13 };
+
+function themeId() {
+  const themes = phoenix.themes?.list() ?? [];
+  const elaina = themes.find(
+    (t) => /elaina/i.test(t.name) || /elaina/i.test(t.id),
+  );
+  return elaina?.id;
+}
+
+function hex(color) {
+  const n = parseInt(color.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function toHex(/** @type {number[]} */ [r, g, b]) {
+  return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+}
+
+function mix(a, b, t) {
+  const x = hex(a);
+  const y = hex(b);
+  return toHex(x.map((v, i) => v + (y[i] - v) * t));
+}
+
+function smooth(t) {
+  const c = Math.min(1, Math.max(0, t));
+  return c * c * (3 - 2 * c);
+}
+
+/// The accent for an hour of the day, 0 to 24.
+function accentAt(h) {
+  const s = settings;
+  const steps = [
+    [5, s.night],
+    [7, s.dawn],
+    [9.5, s.day],
+    [16.5, s.day],
+    [18.5, s.sunset],
+    [20, s.dusk],
+    [22, s.night],
+  ];
+  if (h < steps[0][0] || h >= steps[steps.length - 1][0]) return s.night;
+  for (let i = 0; i < steps.length - 1; i++) {
+    const [h0, c0] = /** @type {[number, string]} */ (steps[i]);
+    const [h1, c1] = /** @type {[number, string]} */ (steps[i + 1]);
+    if (h >= h0 && h < h1) return mix(c0, c1, smooth((h - h0) / (h1 - h0)));
+  }
+  return s.night;
+}
+
+/// The hour the theme shows: the clock, or the one fixed in its settings.
+function themeHour(id) {
+  try {
+    const sky = phoenix.themes.params?.(id)?.find((p) => p.name === "sky_time");
+    if (sky && typeof sky.value === "string" && sky.value in FIXED) return FIXED[/** @type {keyof typeof FIXED} */ (sky.value)];
+  } catch (_) {}
+  const now = new Date();
+  return now.getHours() + now.getMinutes() / 60;
+}
+
+let last = null;
+
+function setAccent(color) {
+  const id = themeId();
+  if (!id || !phoenix.themes?.setParam) return;
+  if (color === last) return;
+  try {
+    phoenix.themes.setParam(id, PARAM, color);
+    last = color;
+  } catch (err) {
+    phoenix.log.warn(`elaina-sky: couldn't set the accent: ${err}`);
+  }
+}
+
+function update() {
+  if (!settings.enabled) return;
+  const id = themeId();
+  if (!id) return;
+  setAccent(accentAt(themeHour(id)));
+}
+
+let running = true;
+phoenix.onUnload(() => {
+  running = false;
+  setAccent(DEFAULT);
+});
+
+if (!themeId()) {
+  phoenix.ui.toast("Elaina Sky: put elaina.theme.css in your themes folder first");
+}
+
+(async () => {
+  while (running) {
+    update();
+    // The theme's file is rewritten on every change, so once every 5 minutes is plenty.
+    await phoenix.sleep(5 * 60 * 1000);
+  }
+})();

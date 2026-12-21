@@ -1,0 +1,23 @@
+# Elaina Sky
+
+For the **Elaina - Ashen Wanderer** theme. Its background already follows the time of day; with
+this plugin the theme's **Accent** (outlines, selected items, buttons, mentions) follows it too:
+
+| Time | Accent |
+|---|---|
+| 05:00 to 07:00 | night blue to dawn pink |
+| 07:00 to 09:30 | dawn pink to day blue |
+| 09:30 to 16:30 | day blue |
+| 16:30 to 18:30 | day blue to sunset gold |
+| 18:30 to 20:00 | sunset gold to dusk violet |
+| 20:00 to 22:00 | dusk violet to night blue |
+
+If you fix the theme's **Time of day** setting to one moment, the accent matches it. Each color can
+be changed in the plugin's settings, and **Put back the theme's violet** stops it. Turning the
+plugin off puts the violet back too.
+
+It checks every 5 minutes and only writes the theme's setting when the color changed.
+
+## What it accesses
+
+Only the theme's `accent` setting. No permission needed. Needs Sunbird 0.8.6 or newer, desktop.

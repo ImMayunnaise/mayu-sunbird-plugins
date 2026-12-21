@@ -26,15 +26,18 @@ jobs:
           cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev "$REV" plugin-pack
 
       - name: Build
-        run: plugin-pack */ --out dist
+        run: |
+          mkdir -p dist
+          for crate in */Cargo.toml; do plugin-pack "$(dirname "$crate")/" --out dist; done
+          cp */*.js dist/
 
       - uses: actions/upload-artifact@v4
         with:
           name: plugins
-          path: dist/*.wasm
+          path: dist/*
 
       - name: Attach to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.wasm --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/* --clobber

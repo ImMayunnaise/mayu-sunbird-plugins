@@ -1,43 +1,40 @@
 # Mayu's Sunbird plugins
 
 Plugins for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
+They need Sunbird 0.8.6 or newer.
 
-| Plugin | What it does |
-|---|---|
-| [Server Info](server-info) | Right click a server: its details and every role's permissions |
-
-## Preview
-
-**Server Info**
-
-![Server Info](server-info/screenshots/server-info.png)
+| Plugin | What it does | Kind |
+|---|---|---|
+| [Server Roles](server-roles) | Right click a server: every role, its permissions and members, and the roles with risky permissions | `.wasm` |
+| [Timezones](timezones) | Right click someone > Set timezone: their local time shows after their name | `.js` |
+| [Elaina Sky](elaina-sky) | The Elaina - Ashen Wanderer theme's accent follows the sky: gold at sunset, blue at night | `.js` |
 
 ## Install
 
-1. Download the plugin's `.wasm` from [Releases](../../releases).
-2. In Discord, open **Sunbird > Plugins > Install from file** and pick the file.
-3. Turn the plugin on.
+**From a file:** download the plugin's `.wasm` or `.js` from [Releases](../../releases), then in
+Discord open **Sunbird > Plugins**, press **+ File** and pick it.
 
-To update, install the new `.wasm` the same way: it replaces the old one.
+**From a link** (`.js` plugins): press **+ URL** and paste the plugin's raw link, for example
+`https://raw.githubusercontent.com/ImMayunnaise/mayu-sunbird-plugins/main/timezones/timezones.js`.
 
-Plugins installed from a file show as unverified: that's normal. The source of
-each one is in its folder, so you can read exactly what it does, or build it
-yourself (below).
+To update, install the new file the same way: it replaces the old one.
+
+Plugins installed from a file show as unverified: that's normal. The source of each one is in its
+folder, so you can read exactly what it does.
 
 ## Build
 
-Needs the Rust toolchain in `rust-toolchain.toml`, binaryen's `wasm-opt`, and
-`plugin-pack` from the Sunbird commit pinned in `Cargo.toml`:
+The `.js` plugins need no build. The `.wasm` ones need the Rust toolchain in
+`rust-toolchain.toml`, binaryen's `wasm-opt`, and `plugin-pack` from the Sunbird commit pinned in
+`Cargo.toml`:
 
 ```sh
-cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev ad03d8db1b5c075e0254d4c4a801d752c4f7d028 plugin-pack
-plugin-pack */ --out dist
+cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev 9db86e4db7684ae6e87b6b57312d87974348c622 plugin-pack
+plugin-pack server-roles/ --out dist
 ```
 
-Each plugin ends up as `dist/<name>.wasm`.
-
-Publishing a release on GitHub builds every plugin and attaches the `.wasm`
-files to it (see `.github/workflows/release.yml`).
+Publishing a release on GitHub builds the `.wasm` plugins and attaches them, with the `.js` ones,
+to it (see `.github/workflows/release.yml`).
 
 ## License
 
