@@ -18,6 +18,8 @@ plugin off puts the violet back too.
 
 It checks every 5 minutes and only writes the theme's setting when the color changed.
 
+![Elaina Sky settings](screenshots/settings.png)
+
 ## What it accesses
 
 Only the theme's `accent` setting. No permission needed. Needs Sunbird 0.8.6 or newer, desktop.

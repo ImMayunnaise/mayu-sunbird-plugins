@@ -2,6 +2,10 @@
 
 Right click a server in your server list and pick **Server Roles**.
 
+![Roles tab](screenshots/roles.png)
+
+![Risky permissions tab](screenshots/risky.png)
+
 The window opens with the server's icon, its number of roles and admin roles.
 
 **Roles tab:** every role on the left, with its color and how many loaded members have it. Pick

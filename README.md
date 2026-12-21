@@ -9,6 +9,10 @@ They need Sunbird 0.8.6 or newer.
 | [Timezones](timezones) | Right click someone > Set timezone: their local time shows after their name | `.js` |
 | [Elaina Sky](elaina-sky) | The Elaina - Ashen Wanderer theme's accent follows the sky: gold at sunset, blue at night | `.js` |
 
+## Preview
+
+![Server Roles](server-roles/screenshots/roles.png)
+
 ## Install
 
 **From a file:** download the plugin's `.wasm` or `.js` from [Releases](../../releases), then in
