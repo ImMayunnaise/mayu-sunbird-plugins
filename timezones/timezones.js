@@ -1,5 +1,5 @@
 // @description Right click someone > Set timezone: their local time shows after their name in the member list, DMs and message headers
-// @version 1.0.0
+// @version 1.1.0
 // @author Mayu
 // @platform desktop
 // @min-sunbird 0.8.6
@@ -126,7 +126,8 @@ function timeIn(zone) {
   return `${h}:${m} ${suffix}`;
 }
 
-const MUTED = 0xffa19cd0 | 0;
+// ARGB as a positive number: Phoenix reads a negative one as fully transparent.
+const MUTED = 0xffa19cd0;
 
 /** @param {{ userId: string }} ctx */
 function render(ctx) {
