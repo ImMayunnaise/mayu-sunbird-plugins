@@ -4,6 +4,8 @@ Right click someone (in the member list, on a message, in a DM) and pick **Set t
 local time then shows after their name in the member list, the DM list and above their messages:
 `🕐 21:04`.
 
+![Time after a name](screenshots/result.png)
+
 ![Timezone picker](screenshots/picker.png)
 
 Settings: 12-hour clock, whether to show it in message headers too, and a list of everyone you
