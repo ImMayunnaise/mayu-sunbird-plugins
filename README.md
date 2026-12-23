@@ -7,6 +7,7 @@ They need Sunbird 0.8.6 or newer.
 |---|---|---|
 | [Server Roles](server-roles) | Right click a server: every role, its permissions and members, and the roles with risky permissions | `.wasm` |
 | [Timezones](timezones) | Right click someone > Set timezone: their local time shows after their name | `.js` |
+| [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere or Yandere, in French or English | `.js` |
 | [Elaina Sky](elaina-sky) | The Elaina - Ashen Wanderer theme's accent follows the sky: gold at sunset, blue at night | `.js` |
 
 ## Preview
