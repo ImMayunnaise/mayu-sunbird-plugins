@@ -12,7 +12,21 @@ They need Sunbird 0.8.6 or newer.
 
 ## Preview
 
+**Server Roles**
+
 ![Server Roles](server-roles/screenshots/roles.png)
+
+**Timezones**
+
+![Timezones](timezones/screenshots/result.png)
+
+**Text Moods**
+
+![Text Moods](text-moods/screenshots/examples.png)
+
+**Elaina Sky**
+
+![Elaina Sky](elaina-sky/screenshots/settings.png)
 
 ## Install
 
