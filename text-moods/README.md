@@ -2,9 +2,15 @@
 
 Talk in a mood: **UwU**, **Shy**, **Neko**, **Tsundere** or **Yandere**, in French or English.
 
+![Examples](screenshots/examples.png)
+
 Press the heart button in the message box (left of the emoji button) and pick a mood, or **Off**.
 The button turns pink while a mood is on, and a toast shows what it sounds like. Your messages are
 then rewritten as you send them.
+
+![The button](screenshots/button.png)
+
+![Picking a mood](screenshots/picker.png)
 
 Each mood has its own vocabulary in both languages: words and phrases it swaps (`merci` → `mewci`,
 `good night` → `sweet dreams... of me ♡`), stutters, starts and endings, faces and little actions
@@ -12,6 +18,8 @@ between sentences (`*blushes*`, `*s'étire*`). There's some randomness, so the s
 always come out the same.
 
 Settings: **Intensity** (1 light, 2 medium, 3 extreme) and **Language** (auto, French, English).
+
+![Settings](screenshots/settings.png)
 
 Links, code, mentions, channels, custom emojis, spoilers and `/` commands are never changed. The
 Yandere mood is clingy and loving but never jealous or accusing, so nothing awkward goes out if you

@@ -205,9 +205,9 @@ const VOCAB = {
         "maison": ["panier"], "lit": ["coussin"], "nouveau": ["nyouveau"], "nouvelle": ["nyouvelle"],
       },
       start: ["Nya~ ", "Mrrp, ", "Miaou, ", "Nyan nyan, "],
-      tail: [" nya~", " nyan~", " miaou~", " :3", " nya ♪", " mrrrp", " =^.^=", " (=^･ω･^=)", " ฅ^•ﻌ•^ฅ", " prrr~"],
+      tail: [" nya~", " nyan~", " miaou~", " :3", " nya ♪", " mrrrp", " =^.^=", " (=^･ω･^=)", " ฅ^•ω•^ฅ", " prrr~"],
       mid: ["*ronronne*", "*s'étire*", "*remue la queue*", "*fait sa toilette*", "*pousse un verre de la table*", "*se roule en boule*", "*bat des oreilles*"],
-      faces: [":3", "=^.^=", "ฅ^•ﻌ•^ฅ", "(=^･ω･^=)"],
+      faces: [":3", "=^.^=", "ฅ^•ω•^ฅ", "(=^･ω･^=)"],
     },
     en: {
       swap: {
@@ -219,9 +219,9 @@ const VOCAB = {
         "what": ["mew?"], "never": ["nyever"], "know": ["knyow"],
       },
       start: ["Nya~ ", "Mrrp, ", "Mew, ", "Nyan nyan, "],
-      tail: [" nya~", " nyan~", " meow~", " :3", " nya ♪", " mrrrp", " =^.^=", " (=^･ω･^=)", " ฅ^•ﻌ•^ฅ", " purr~"],
+      tail: [" nya~", " nyan~", " meow~", " :3", " nya ♪", " mrrrp", " =^.^=", " (=^･ω･^=)", " ฅ^•ω•^ฅ", " purr~"],
       mid: ["*purrs*", "*stretches*", "*swishes tail*", "*grooms paw*", "*knocks a cup off the table*", "*curls up*", "*ears twitch*"],
-      faces: [":3", "=^.^=", "ฅ^•ﻌ•^ฅ", "(=^･ω･^=)"],
+      faces: [":3", "=^.^=", "ฅ^•ω•^ฅ", "(=^･ω･^=)"],
     },
   },
   tsundere: {
