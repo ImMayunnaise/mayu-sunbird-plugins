@@ -1,6 +1,6 @@
 # Elaina Sky
 
-For the **Elaina - Ashen Wanderer** theme. Its background already follows the time of day; with
+For the **Elaina - Ashen Wanderer** theme, and any other Elaina theme you use (it follows the active one). Its background already follows the time of day; with
 this plugin the theme's **Accent** (outlines, selected items, buttons, mentions) follows it too:
 
 | Time | Accent |
@@ -16,7 +16,7 @@ If you fix the theme's **Time of day** setting to one moment, the accent matches
 be changed in the plugin's settings, and **Put back the theme's violet** stops it. Turning the
 plugin off puts the violet back too.
 
-It checks every 5 minutes and only writes the theme's setting when the color changed.
+It checks every minute and only writes the theme's setting when the color changed.
 
 ![Elaina Sky settings](screenshots/settings.png)
 
