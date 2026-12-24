@@ -1,16 +1,17 @@
-// @description Makes the Elaina themes' accent follow the sky: gold at sunset, violet at dusk, blue at night, pink at dawn
-// @version 1.1.0
+// @description For the Elaina themes: the Ashen Wanderer accent follows the sky, and Skyward's message effects come only from the server you're in
+// @version 1.2.0
 // @author Mayu
 // @platform desktop
 // @min-sunbird 0.8.6
+// @permissions gateway
 
 // Hours where the sky changes, the same as the theme's background.
 // Between two of them the accent blends smoothly.
 const settings = phoenix.settings.define({
   enabled: {
     type: "switch",
-    title: "Follow the sky",
-    description: "Turn off to keep the accent you picked in the theme's settings",
+    title: "Follow the sky (Ashen Wanderer)",
+    description: "Turn off to keep the accent you picked in the theme's settings. Skyward keeps its own pink.",
     default: true,
   },
   sunset: { type: "color", title: "Sunset (18:30)", default: "#f0a070" },
@@ -18,6 +19,12 @@ const settings = phoenix.settings.define({
   night: { type: "color", title: "Night (22:00 to 05:00)", default: "#6f86f0" },
   dawn: { type: "color", title: "Dawn (07:00)", default: "#f08ab8" },
   day: { type: "color", title: "Day (09:30 to 16:30)", default: "#78a8f0" },
+  pings: {
+    type: "switch",
+    title: "Skyward: effects for this server's messages",
+    description: "Tells Skyward when someone writes in the server you have open, for its \"this server\" setting",
+    default: true,
+  },
   restore: {
     type: "button",
     title: "Put back the theme's violet",
@@ -41,6 +48,26 @@ function themeId() {
     (t) => /elaina/i.test(t.name) || /elaina/i.test(t.id),
   );
   return (themes.find((t) => t.active) ?? themes[0])?.id;
+}
+
+/** @type {Map<string, Set<string>>} each theme's params, read once a minute */
+const paramNames = new Map();
+
+/** @param {string} id */
+function hasParam(id, name) {
+  if (!paramNames.has(id)) {
+    try {
+      paramNames.set(id, new Set((phoenix.themes?.params?.(id) ?? []).map((p) => p.name)));
+    } catch (_) {
+      paramNames.set(id, new Set());
+    }
+  }
+  return paramNames.get(id)?.has(name) ?? false;
+}
+
+/** Ashen Wanderer follows the sky; Skyward, which has its own light, doesn't. */
+function followsSky(id) {
+  return !hasParam(id, "ping");
 }
 
 function hex(color) {
@@ -100,7 +127,7 @@ let lastId = null;
 /** @param {string} color */
 function setAccent(color) {
   const id = themeId();
-  if (!id || !phoenix.themes?.setParam) return;
+  if (!id || !phoenix.themes?.setParam || !followsSky(id)) return;
   // switching to another Elaina theme writes its accent too
   if (color === last && id === lastId) return;
   try {
@@ -119,6 +146,35 @@ function update() {
   setAccent(accentAt(themeHour(id)));
 }
 
+// ---------- Skyward: messages in the server you have open ----------
+// The theme can't tell servers apart, so for its "this server" setting the
+// plugin bumps its `ping` param when someone else writes there, at most once
+// every 3 seconds (each change is a small write to themes.json).
+
+let pingValue = 0;
+let lastPing = 0;
+
+function onMessage(/** @type {any} */ m) {
+  if (!settings.pings || !m?.guild_id) return;
+  const here = phoenix.here?.();
+  if (!here || m.guild_id !== here.guildId || m.author?.id === here.userId) return;
+  const now = Date.now();
+  if (now - lastPing < 3000) return;
+  const id = themeId();
+  if (!id || !phoenix.themes?.setParam || !hasParam(id, "ping")) return;
+  lastPing = now;
+  pingValue = (pingValue % 999) + 1;
+  try {
+    phoenix.themes.setParam(id, "ping", pingValue);
+  } catch (err) {
+    phoenix.log.warn(`elaina-sky: couldn't tell the theme: ${err}`);
+  }
+}
+
+if (phoenix.gateway?.messageCreate) {
+  phoenix.on(phoenix.gateway.messageCreate, onMessage);
+}
+
 let running = true;
 phoenix.onUnload(() => {
   running = false;
@@ -126,11 +182,12 @@ phoenix.onUnload(() => {
 });
 
 if (!themeId()) {
-  phoenix.ui.toast("Elaina Sky: put elaina.theme.css in your themes folder first");
+  phoenix.ui.toast("Elaina Sky: put an Elaina theme in your themes folder first");
 }
 
 (async () => {
   while (running) {
+    paramNames.clear();
     update();
     // Checked every minute, so a newly picked Elaina theme follows quickly; the
     // theme's file is only rewritten when the color actually changes.

@@ -23,3 +23,7 @@ It checks every minute and only writes the theme's setting when the color change
 ## What it accesses
 
 Only the theme's `accent` setting. No permission needed. Needs Sunbird 0.8.6 or newer, desktop.
+
+## With Elaina - Skyward
+
+Skyward has its own light, so its accent isn't changed. Instead the plugin tells it when someone writes in the server you have open (at most once every 3 seconds), for the theme's "New messages: this server" setting. This needs the `gateway` permission.
