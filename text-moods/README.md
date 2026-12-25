@@ -33,3 +33,8 @@ or sent anywhere else. Needs Sunbird 0.8.6 or newer, on PC or phone.
 Mommy mood is warm and caring: pet names (`mon cœur`, `sweetie`), little reminders to eat, drink water and rest, hugs and hot cocoa.
 
 Works on desktop and on phones (Android, iOS), where the button uses Discord's palette icon.
+
+<p>
+<img src="screenshots/phone-button.jpg" width="420" alt="The button in the message box on a phone"><br>
+<img src="screenshots/phone-picker.jpg" width="300" alt="Picking a mood on a phone">
+</p>

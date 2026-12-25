@@ -7,6 +7,11 @@ local time then shows after their name in the member list, the DM list and above
 **On a phone:** hold one of their messages and pick **Set timezone**. Their time shows after the
 time of their messages and on their profile.
 
+<p>
+<img src="screenshots/phone-result.jpg" width="420" alt="The time after a message on a phone"><br>
+<img src="screenshots/phone-picker.jpg" width="260" alt="The timezone picker on a phone">
+</p>
+
 ![Time after a name](screenshots/result.png)
 
 ![Timezone picker](screenshots/picker.png)

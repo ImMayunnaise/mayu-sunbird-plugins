@@ -51,6 +51,12 @@ Phones only take a theme's colors (no pictures or layout). To install one, in **
 import its raw link:
 `https://raw.githubusercontent.com/ImMayunnaise/mayu-sunbird-plugins/main/themes/elaina-skyward-phone.theme.css`
 
+<p>
+<img src="themes/screenshots/phone-chat.jpg" width="240" alt="A chat with the phone theme">
+<img src="themes/screenshots/phone-channels.jpg" width="240" alt="The channel list with the phone theme">
+<img src="themes/screenshots/phone-members.jpg" width="240" alt="The member list with the phone theme">
+</p>
+
 Plugins installed from a file show as unverified: that's normal. The source of each one is in its
 folder, so you can read exactly what it does.
 
