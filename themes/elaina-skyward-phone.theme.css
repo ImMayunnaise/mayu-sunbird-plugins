@@ -1,0 +1,24 @@
+/**
+ * @name Elaina - Skyward (phone)
+ * @description The colors of Elaina - Skyward for phones: icy night blue, sky blue text and the pink of her hat's ribbon. Phones only take colors, so there's no picture.
+ * @author Mayu
+ * @version 1.0.0
+ * @mode dark
+ */
+
+:root {
+   /* surfaces, darkest to lightest: server list, channels, chat, menus */
+   --bg-tertiary: #0c111d;
+   --bg-secondary: #111827;
+   --bg-primary: #151e31;
+   --bg-elevated: #1c2740;
+   --ui-border-color: #253350;
+
+   /* the pink of her ribbon */
+   --accent-color: #e294c4;
+
+   /* sky blue text, like the desktop theme */
+   --text-normal: #b8dcf5;
+   --text-muted: #8a9cb8;
+   --text-link: #9ccbf2;
+}

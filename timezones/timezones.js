@@ -1,7 +1,6 @@
-// @description Right click someone > Set timezone: their local time shows after their name in the member list, DMs and message headers
-// @version 1.1.0
+// @description Give someone a timezone (right click them on PC, hold one of their messages on a phone): their local time shows next to their name
+// @version 1.2.0
 // @author Mayu
-// @platform desktop
 // @min-sunbird 0.8.6
 
 // QuickJS has no time zone database, so each zone is its standard offset plus
@@ -36,6 +35,12 @@ const ZONES = [
   { label: "New Zealand (UTC+12, DST)", offset: 12, dst: "nz" },
 ];
 
+// Phones have no right click menu on people and draw no text in message
+// headers, so there the timezone is set from a message's long-press menu, and
+// the time shows after the message's timestamp and on the profile.
+const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
+const HOW = PHONE ? "Hold one of their messages > Set timezone" : "Right click someone > Set timezone";
+
 const settings = phoenix.settings.define({
   hour12: {
     type: "switch",
@@ -49,7 +54,7 @@ const settings = phoenix.settings.define({
   headers: {
     type: "switch",
     title: "Show in message headers",
-    description: "Also after names above messages, not only in the member list and DMs",
+    description: "Also next to names above messages (on a phone: after the time of each message)",
     default: true,
     onChange() {
       redraw();
@@ -66,7 +71,7 @@ const settings = phoenix.settings.define({
       });
       phoenix.ui.showSheet?.({
         title: "Timezones",
-        text: lines.length ? lines.join("\n") : "Nobody yet. Right click someone > Set timezone.",
+        text: lines.length ? lines.join("\n") : `Nobody yet. ${HOW}.`,
         monospace: true,
       });
     },
@@ -136,46 +141,85 @@ function render(ctx) {
   return { text: `🕐 ${timeIn(zone)}`, color: MUTED };
 }
 
+// PC: after names in the member list, DMs and message headers.
+// Phones: after the display name on profiles (the member decoration), and
+// after each message's timestamp.
 const member = phoenix.ui.addMemberDecoration?.({ priority: 10, render });
-const header = phoenix.ui.addMessageHeaderDecoration?.({
-  priority: 10,
-  render: (ctx) => (settings.headers ? render(ctx) : null),
-});
+const header = PHONE
+  ? undefined
+  : phoenix.ui.addMessageHeaderDecoration?.({
+      priority: 10,
+      render: (ctx) => (settings.headers ? render(ctx) : null),
+    });
+const accessory = PHONE
+  ? phoenix.ui.addMessageAccessory({
+      placement: "header",
+      priority: 10,
+      render: (ctx) => {
+        const author = ctx.message?.author?.id;
+        return settings.headers && author ? render({ userId: author }) : null;
+      },
+    })
+  : undefined;
 
 function redraw() {
   member?.update?.();
   header?.update?.();
+  accessory?.update?.();
 }
 
 /** @param {string} id */
 function redrawUser(id) {
   member?.update?.(id);
   header?.update?.(id);
+  // accessories are kept per message, not per person
+  accessory?.update?.();
 }
 
-phoenix.ui.addMenuAction?.({
-  target: "user",
-  label: "Set timezone",
-  icon: "Clock",
-  async onPress(ctx) {
-    const id = ctx.userId ?? ctx.id;
-    const current = zoneOf(id);
-    const options = [...ZONES.map((z) => z.label), ...(current ? ["Remove timezone"] : [])];
-    const picked = await phoenix.ui.choose({
-      title: current ? `Timezone: ${current.label}` : "Their timezone",
-      options,
-    });
-    if (picked < 0) return;
-    if (picked >= ZONES.length) {
-      phoenix.storage.delete(id);
-      phoenix.ui.toast("Timezone removed");
-    } else {
-      phoenix.storage.set(id, picked);
-      phoenix.ui.toast(`It's ${timeIn(ZONES[picked])} for them`);
-    }
-    redrawUser(id);
-  },
-});
+/** Asks for someone's timezone. @param {string} id @param {string} [name] */
+async function pickZone(id, name) {
+  const current = zoneOf(id);
+  const options = [...ZONES.map((z) => z.label), ...(current ? ["Remove timezone"] : [])];
+  const who = name ? `${name}'s timezone` : "Their timezone";
+  const picked = await phoenix.ui.choose({
+    title: current ? `${who}: ${current.label}` : who,
+    options,
+  });
+  if (picked < 0) return;
+  if (picked >= ZONES.length) {
+    phoenix.storage.delete(id);
+    phoenix.ui.toast("Timezone removed");
+  } else {
+    phoenix.storage.set(id, picked);
+    phoenix.ui.toast(`It's ${timeIn(ZONES[picked])} for ${name ?? "them"}`);
+  }
+  redrawUser(id);
+}
+
+if (PHONE) {
+  phoenix.ui.addMessageAction({
+    label: "Set timezone",
+    icon: "res://ic_mana_settings",
+    visible: (ctx) => !!ctx.message?.author?.id,
+    onPress(ctx) {
+      const author = ctx.message?.author;
+      if (!author?.id) {
+        phoenix.ui.toast("Couldn't tell who wrote this message");
+        return;
+      }
+      pickZone(author.id, author.global_name ?? author.username);
+    },
+  });
+} else {
+  phoenix.ui.addMenuAction?.({
+    target: "user",
+    label: "Set timezone",
+    icon: "Clock",
+    onPress(ctx) {
+      pickZone(ctx.userId ?? ctx.id);
+    },
+  });
+}
 
 // The decorations keep what they drew, so redraw them when the minute changes.
 let running = true;

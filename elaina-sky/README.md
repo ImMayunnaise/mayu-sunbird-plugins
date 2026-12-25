@@ -22,7 +22,7 @@ It checks every minute and only writes the theme's setting when the color change
 
 ## What it accesses
 
-Only the theme's `accent` setting. No permission needed. Needs Sunbird 0.8.6 or newer, desktop.
+Only the theme's `accent` and `ping` settings, and with `gateway` the messages it sees go by (only to know which server they are in; nothing is stored). Needs Sunbird 0.8.6 or newer, desktop.
 
 ## With Elaina - Skyward
 

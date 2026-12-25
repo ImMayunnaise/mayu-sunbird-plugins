@@ -28,7 +28,7 @@ forget it's on.
 ## What it accesses
 
 `messages`: it rewrites the text of the messages you send while a mood is on. Nothing is stored
-or sent anywhere else. Needs Sunbird 0.8.6 or newer, desktop.
+or sent anywhere else. Needs Sunbird 0.8.6 or newer, on PC or phone.
 
 Mommy mood is warm and caring: pet names (`mon cœur`, `sweetie`), little reminders to eat, drink water and rest, hugs and hot cocoa.
 

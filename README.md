@@ -3,12 +3,15 @@
 Plugins for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
 They need Sunbird 0.8.6 or newer.
 
-| Plugin | What it does | Kind |
-|---|---|---|
-| [Server Roles](server-roles) | Right click a server: every role, its permissions and members, and the roles with risky permissions | `.wasm` |
-| [Timezones](timezones) | Right click someone > Set timezone: their local time shows after their name | `.js` |
-| [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere, Yandere or Mommy, in French or English | `.js` |
-| [Elaina Sky](elaina-sky) | The Elaina - Ashen Wanderer theme's accent follows the sky: gold at sunset, blue at night | `.js` |
+| Plugin | What it does | Kind | Works on |
+|---|---|---|---|
+| [Server Roles](server-roles) | Every role of a server, its permissions and members, and the roles with risky permissions | `.wasm` | 🖥️ PC · 📱 Phone |
+| [Timezones](timezones) | Give someone a timezone: their local time shows next to their name | `.js` | 🖥️ PC · 📱 Phone |
+| [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere, Yandere or Mommy, in French or English | `.js` | 🖥️ PC · 📱 Phone |
+| [Elaina Sky](elaina-sky) | For the Elaina themes: Ashen Wanderer's accent follows the sky, Skyward's message effects follow the server you're in | `.js` | 🖥️ PC |
+
+On a phone, the right click menus don't exist: Server Roles and Timezones are in the menu you get
+by holding a message instead.
 
 ## Preview
 
@@ -37,6 +40,16 @@ Discord open **Sunbird > Plugins**, press **+ File** and pick it.
 `https://raw.githubusercontent.com/ImMayunnaise/mayu-sunbird-plugins/main/timezones/timezones.js`.
 
 To update, install the new file the same way: it replaces the old one.
+
+## Themes
+
+| Theme | Works on |
+|---|---|
+| [Elaina - Skyward (phone)](themes/elaina-skyward-phone.theme.css): icy night blue, sky blue text and the pink of Elaina's ribbon | 📱 Phone |
+
+Phones only take a theme's colors (no pictures or layout). To install one, in **Sunbird > Themes**
+import its raw link:
+`https://raw.githubusercontent.com/ImMayunnaise/mayu-sunbird-plugins/main/themes/elaina-skyward-phone.theme.css`
 
 Plugins installed from a file show as unverified: that's normal. The source of each one is in its
 folder, so you can read exactly what it does.

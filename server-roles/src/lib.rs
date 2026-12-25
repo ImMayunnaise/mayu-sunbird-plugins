@@ -1,11 +1,14 @@
-//! Server Roles: right click a server to see every role, what it allows and
-//! who has it, plus the roles that hold risky permissions.
+//! Server Roles: right click a server (on a phone, hold a message in it) to see
+//! every role, what it allows and who has it, plus the roles that hold risky
+//! permissions.
 
 use std::cell::RefCell;
 
 use exports::sunbird::plugin::ui_handler::Event;
 use sunbird::plugin::{
    discord,
+   entities::Message,
+   host::running_on,
    json::{
       Kind,
       Value,
@@ -22,6 +25,7 @@ use sunbird::plugin::{
    types::{
       Icon,
       Place,
+      Platform,
    },
    ui::{
       Action,
@@ -46,6 +50,7 @@ use sunbird::plugin::{
       Text,
       TextStyle,
       add_menu_action,
+      add_message_action,
       copy,
       open_dialog,
       open_url,
@@ -60,6 +65,8 @@ const DIALOG: u32 = 2;
 const MAIN_TABS: u32 = 3;
 const ROLE_TABS: u32 = 4;
 const COPY: u32 = 5;
+/// Back to the role list, on a phone.
+const BACK: u32 = 6;
 /// Role buttons in the left pane: ROLE + index.
 const ROLE: u32 = 1 << 16;
 /// Member rows: MEMBER + index.
@@ -437,6 +444,9 @@ struct Page {
    main:     Main,
    detail:   Detail,
    selected: usize,
+   /// On a phone the role list and a role's details take turns: whether a
+   /// role is open.
+   opened:   bool,
    /// The members listed on the right, for clicks on their rows.
    shown:    Vec<u64>,
    data:     Data,
@@ -561,7 +571,31 @@ fn role_detail(page: &mut Page) -> Option<Node> {
    Some(out)
 }
 
+fn phone() -> bool {
+   matches!(running_on(), Platform::Android | Platform::Ios)
+}
+
 fn roles_view(page: &mut Page) -> Option<Node> {
+   // Phones have no side-by-side panes: the list, and a role on its own.
+   if phone() {
+      let out = column(Space::Sm)?;
+      if page.opened {
+         if let Some(b) = ghost(BACK, "← All roles", false) {
+            out.insert(&b, None);
+         }
+         if let Some(detail) = role_detail(page) {
+            out.insert(&detail, None);
+         }
+      } else {
+         page.shown.clear();
+         for (i, role) in page.data.roles.iter().enumerate() {
+            if let Some(b) = role_button(i, &page.data, role, false) {
+               out.insert(&b, None);
+            }
+         }
+      }
+      return Some(out);
+   }
    let panes = Node::create_panes(0, 260, 520).ok()?;
    let list = column(Space::None)?;
    for (i, role) in page.data.roles.iter().enumerate() {
@@ -725,12 +759,27 @@ fn open(data: Data) -> Result<(), String> {
       main: Main::Roles,
       detail: Detail::Permissions,
       selected: 0,
+      opened: false,
       shown: Vec::new(),
       data,
    };
    redraw(&mut page);
    PAGE.set(Some(page));
    Ok(())
+}
+
+/// Loads a server's roles and opens the window (a page of its own on a phone).
+async fn show(id: u64) {
+   PAGE.set(None);
+   match load(id).await {
+      Ok(data) => {
+         if let Err(err) = open(data) {
+            write(Level::Warn, &format!("server-roles: open failed: {err}"));
+            toast("Server Roles couldn't open its window");
+         }
+      },
+      Err(reason) => toast(&reason),
+   }
 }
 
 fn with_page(f: impl FnOnce(&mut Page)) {
@@ -747,13 +796,13 @@ struct ServerRoles;
 
 #[sunbird_sdk::plugin(
    grants: [gateway, discord_read],
-   description: "Right click a server: every role, its permissions and members, and the roles with risky permissions",
-   version: "1.0.0",
+   description: "Right click a server (on a phone, hold a message in it): every role, its permissions and members, and the roles with risky permissions",
+   version: "1.1.0",
    author: "Mayu",
 )]
 impl Plugin for ServerRoles {
    async fn init() -> Result<(), String> {
-      let action = add_menu_action(MENU, MenuTarget::Guild, &MessageAction {
+      let row = MessageAction {
          row:         Choice {
             label:  "Server Roles".to_owned(),
             icon:   Some(Icon::Mana("Shield".to_owned())),
@@ -762,22 +811,31 @@ impl Plugin for ServerRoles {
          priority:    0,
          conditional: false,
          children:    vec![],
-      })
+      };
+      // Phones have no right click menu on servers: there the row goes in the
+      // long-press menu of messages sent in a server.
+      let action = if matches!(running_on(), Platform::Android | Platform::Ios) {
+         add_message_action(MENU, &MessageAction { conditional: true, ..row })
+      } else {
+         add_menu_action(MENU, MenuTarget::Guild, &row)
+      }
       .map_err(|err| err.name())?;
       ACTION.set(Some(action));
       Ok(())
    }
 
    async fn menu_action(_tag: u32, _child: Option<u32>, _target: MenuTarget, id: u64) {
-      PAGE.set(None);
-      match load(id).await {
-         Ok(data) => {
-            if let Err(err) = open(data) {
-               write(Level::Warn, &format!("server-roles: open failed: {err}"));
-               toast("Server Roles couldn't open its window");
-            }
-         },
-         Err(reason) => toast(&reason),
+      show(id).await;
+   }
+
+   fn action_visible(_tag: u32, message: &Message) -> bool {
+      message.guild().is_some()
+   }
+
+   async fn message_action(_tag: u32, _child: Option<u32>, message: &Message) {
+      match message.guild() {
+         Some(id) => show(id).await,
+         None => toast("This message isn't in a server"),
       }
    }
 
@@ -786,6 +844,10 @@ impl Plugin for ServerRoles {
          (DIALOG, Event::Dismissed) => PAGE.set(None),
          (MAIN_TABS, Event::Input(value)) => with_page(|page| {
             page.main = if value == "risky" { Main::Risky } else { Main::Roles };
+            redraw(page);
+         }),
+         (BACK, Event::Press) => with_page(|page| {
+            page.opened = false;
             redraw(page);
          }),
          (ROLE_TABS, Event::Input(value)) => with_page(|page| {
@@ -810,6 +872,7 @@ impl Plugin for ServerRoles {
             let index = (tag - ROLE) as usize;
             if index < page.data.roles.len() {
                page.selected = index;
+               page.opened = true;
                redraw(page);
             }
          }),

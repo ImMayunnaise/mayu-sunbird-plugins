@@ -2,6 +2,9 @@
 
 Right click a server in your server list and pick **Server Roles**.
 
+**On a phone:** hold any message in the server and pick **Server Roles**. It opens as a page: the
+list of roles, and tap one to see its permissions and members (**← All roles** to go back).
+
 ![Roles tab](screenshots/roles.png)
 
 ![Risky permissions tab](screenshots/risky.png)
