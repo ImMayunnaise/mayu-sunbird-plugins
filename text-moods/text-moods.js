@@ -1,11 +1,10 @@
-// @description Speak in a mood: uwu, shy, neko, tsundere or yandere. Pick one with the button in the message box, in French or English
-// @version 1.0.0
+// @description Speak in a mood: uwu, shy, neko, tsundere, yandere or mommy. Pick one with the button in the message box, in French or English
+// @version 1.1.0
 // @author Mayu
 // @permissions messages
-// @platform desktop
 // @min-sunbird 0.8.6
 
-/** @typedef {"off" | "uwu" | "shy" | "neko" | "tsundere" | "yandere"} Mood */
+/** @typedef {"off" | "uwu" | "shy" | "neko" | "tsundere" | "yandere" | "mommy"} Mood */
 /** @typedef {"fr" | "en"} Lang */
 
 /** @type {{ value: Mood, label: string }[]} */
@@ -16,6 +15,7 @@ const MOODS = [
   { value: "neko", label: "Neko" },
   { value: "tsundere", label: "Tsundere" },
   { value: "yandere", label: "Yandere" },
+  { value: "mommy", label: "Mommy" },
 ];
 
 const settings = phoenix.settings.define({
@@ -289,6 +289,44 @@ const VOCAB = {
       faces: ["(◕‿◕)♡", "(｡◕‿◕｡)", "(◕ᴗ◕✿)", "( ◡‿◡ )♡"],
     },
   },
+  mommy: {
+    fr: {
+      swap: {
+        "bonjour": ["bonjour mon cœur~", "coucou mon trésor ♡"], "salut": ["coucou mon chou~", "hey mon trésor~"], "coucou": ["coucou mon petit cœur ♡"],
+        "bonsoir": ["bonsoir mon trésor~"], "bonne nuit": ["bonne nuit mon cœur, dors bien ♡", "au lit, et fais de beaux rêves ♡"], "au revoir": ["à tout à l'heure mon cœur, fais attention à toi ♡"],
+        "à plus": ["à plus mon trésor, prends soin de toi ♡"], "à demain": ["à demain mon cœur, repose-toi bien ♡"], "bye": ["bye mon chou, couvre-toi bien ♡"],
+        "merci": ["merci mon trésor ♡", "c'est gentil ça, merci mon cœur"], "de rien": ["avec plaisir mon cœur ♡"], "pardon": ["oups, pardon mon cœur"],
+        "oui": ["oui mon cœur", "bien sûr mon trésor"], "non": ["non non mon chou"], "ça va": ["ça va mon trésor"], "tu vas bien": ["tu vas bien mon cœur"],
+        "bravo": ["bravo mon cœur ♡"], "bien joué": ["bien joué mon trésor ♡"], "courage": ["courage mon cœur"],
+        "bonne chance": ["bonne chance mon trésor"], "t'inquiète": ["t'inquiète pas mon cœur"],
+        "c'est pas grave": ["c'est pas grave mon cœur"], "dodo": ["au dodo mon chou ♡"], "attention": ["fais bien attention à toi"],
+        "génial": ["c'est merveilleux mon cœur ♡"], "super": ["c'est super ça, bravo mon trésor"], "trop bien": ["trop bien mon cœur ♡"],
+        "bon appétit": ["bon appétit mon trésor"], "joyeux anniversaire": ["joyeux anniversaire mon trésor ♡"],
+      },
+      start: ["Mon cœur~ ", "Oh mon trésor, ", "Viens là mon chou, ", "Mmh, ", "Alors mon cœur, "],
+      tail: [" ♡", " tu as bien mangé au moins ?", " n'oublie pas de boire de l'eau ♡", " je suis fière de toi ♡", " couvre-toi bien, hein ?", " va pas te coucher trop tard~",
+        " prends soin de toi mon cœur ♡", " tu sais que tu peux tout me dire ♡", " câlin ♡", " bisous sur le front ♡", " t'es le meilleur trésor du monde ♡", " repose-toi un peu, d'accord ?"],
+      mid: ["*caresse tes cheveux*", "*te borde*", "*t'apporte un chocolat chaud*", "*remet ton écharpe*", "*te fait un câlin*", "*sourit tendrement*", "*te prépare un goûter*"],
+      faces: ["(｡•ᴗ•｡)♡", "(◕‿◕)", "(っ˘ω˘ς )", "( ˘͈ ᵕ ˘͈♡)"],
+    },
+    en: {
+      swap: {
+        "hello": ["hello sweetie~", "hi there, sweetheart ♡"], "hi": ["hi honey~", "hey sweetie ♡"], "hey": ["hey sweetheart~"], "good morning": ["good morning sunshine ♡"],
+        "good night": ["good night sweetie, sleep tight ♡", "off to bed now, sweet dreams ♡"], "goodbye": ["bye sweetie, be careful out there ♡"], "bye": ["bye honey, bundle up ♡"],
+        "see you": ["see you soon, sweetheart ♡"], "see you tomorrow": ["see you tomorrow, get some rest ♡"], "thanks": ["thank you, sweetie ♡"], "thank you": ["thank you, honey ♡"],
+        "sorry": ["oops, sorry sweetie"], "yes": ["yes, sweetie", "of course, honey"], "no": ["no no, sweetie"], "how are you": ["how are you, sweetie"],
+        "good job": ["good job, sweetie ♡"], "well done": ["well done, honey ♡"], "good luck": ["good luck, honey"],
+        "don't worry": ["don't worry, sweetie"], "it's okay": ["it's okay, sweetheart"], "be careful": ["be careful, honey ♡"],
+        "awesome": ["that's wonderful, sweetie ♡"], "great": ["that's great, well done honey"], "happy birthday": ["happy birthday, sweetie ♡"],
+        "enjoy your meal": ["enjoy your meal, honey"],
+      },
+      start: ["Sweetie~ ", "Oh honey, ", "Come here, sweetheart, ", "Mmh, ", "Well, sweetie, "],
+      tail: [" ♡", " did you eat something?", " don't forget to drink water ♡", " I'm so proud of you ♡", " bundle up, okay?", " don't stay up too late~",
+        " take care of yourself, sweetie ♡", " you can always talk to me ♡", " hugs ♡", " forehead kiss ♡", " you're the best, honey ♡", " get some rest, okay?"],
+      mid: ["*pats your head*", "*tucks you in*", "*brings you hot cocoa*", "*fixes your scarf*", "*gives you a hug*", "*smiles warmly*", "*makes you a snack*"],
+      faces: ["(｡•ᴗ•｡)♡", "(◕‿◕)", "(っ˘ω˘ς )", "( ˘͈ ᵕ ˘͈♡)"],
+    },
+  },
 };
 
 /** Replaces the vocabulary's words and phrases, longest first, with probability `p`. @param {string} text @param {Record<string, string[]>} swap @param {number} p */
@@ -364,6 +402,9 @@ const STYLES = {
 
   yandere: (text, lang, n) =>
     dress(text, VOCAB.yandere[lang], n, { stutter: [0, 0, 0.03, 0.08], startP: [0, 0.2, 0.5, 0.8], tailP: [0, 1, 1, 1] }),
+
+  mommy: (text, lang, n) =>
+    dress(text, VOCAB.mommy[lang], n, { stutter: [0, 0, 0, 0], startP: [0, 0.3, 0.6, 0.9], tailP: [0, 1, 1, 1] }),
 };
 
 // ---------------------------------------------------------------- the message
@@ -408,8 +449,11 @@ const ACTIVE = 0xfff08ab8;
 
 const SAMPLE = { fr: "Bonjour, comment ça va ? Moi ça va bien !", en: "Hello, how are you? I'm doing great!" };
 
+// Phones draw no SVG: there it borrows one of Discord's own icons.
+const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
+
 const button = phoenix.ui.addComposerButton({
-  icon: ICON,
+  icon: PHONE ? "res://ic_mana_paint_palette" : ICON,
   label: "Text mood",
   async onPress() {
     const current = settings.mood;

@@ -1,6 +1,6 @@
 # Text Moods
 
-Talk in a mood: **UwU**, **Shy**, **Neko**, **Tsundere** or **Yandere**, in French or English.
+Talk in a mood: **UwU**, **Shy**, **Neko**, **Tsundere**, **Yandere** or **Mommy**, in French or English.
 
 ![Examples](screenshots/examples.png)
 
@@ -29,3 +29,7 @@ forget it's on.
 
 `messages`: it rewrites the text of the messages you send while a mood is on. Nothing is stored
 or sent anywhere else. Needs Sunbird 0.8.6 or newer, desktop.
+
+Mommy mood is warm and caring: pet names (`mon cœur`, `sweetie`), little reminders to eat, drink water and rest, hugs and hot cocoa.
+
+Works on desktop and on phones (Android, iOS), where the button uses Discord's palette icon.
