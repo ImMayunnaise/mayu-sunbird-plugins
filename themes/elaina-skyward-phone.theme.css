@@ -2,7 +2,7 @@
  * @name Elaina - Skyward (phone)
  * @description The colors of Elaina - Skyward for phones: icy night blue, sky blue text and the pink of her hat's ribbon. Phones only take colors, so there's no picture.
  * @author Mayu
- * @version 1.0.0
+ * @version 1.1.0
  * @mode dark
  */
 
@@ -21,4 +21,118 @@
    --text-normal: #b8dcf5;
    --text-muted: #8a9cb8;
    --text-link: #9ccbf2;
+
+   /* Discord's own greys and blurples elsewhere (badges, cards, switches,
+      menus, highlights) in the same icy blue and pink */
+   --android-navigation-scrim-background: #05070b80;
+   --app-message-embed-secondary-text: #e6f0ffb3;
+   --background-accent: #1e2b43ff;
+   --background-app-launcher-card-default: #8da1c414;
+   --background-app-launcher-row-default: #8da1c414;
+   --background-code: #e294c414;
+   --background-mod-muted: #8da1c414;
+   --badge-common-background: #8da1c43d;
+   --badge-common-border: #3a8bd1ff;
+   --badge-common-text: #acceebff;
+   --badge-critical-border: #e6f0ff14;
+   --badge-expressive-text: #101623ff;
+   --badge-notification-border: #e6f0ff14;
+   --badge-rare-background: #e294c43d;
+   --badge-rare-border-gradient-start: #e294c4ff;
+   --badge-rare-text: #f3c3dfff;
+   --badge-secondary-border: #8da1c429;
+   --badge-success-border: #e6f0ff14;
+   --blur-fallback: #05070bf5;
+   --blur-fallback-pressed: #05070bf5;
+   --button-outline-brand-background-hover: #e294c4ff;
+   --button-outline-brand-border-active: #e294c4ff;
+   --card-muted-bg: #8da1c414;
+   --card-muted-pressed-bg: #8da1c41f;
+   --card-primary-pressed-bg: #0a0f17ff;
+   --card-secondary-pressed-bg: #0a0f17ff;
+   --checkbox-border-default: #8da1c4a3;
+   --checkbox-border-selected-default: #8da1c41f;
+   --content-inventory-overlay-text-primary: #e6f0ffd9;
+   --content-inventory-overlay-text-secondary: #e6f0ffb3;
+   --control-brand-foreground: #f3c3dfff;
+   --control-brand-foreground-new: #f3c3dfff;
+   --control-connected-border-active: #e6f0ff14;
+   --control-connected-border-default: #e6f0ff14;
+   --control-critical-primary-border-active: #e6f0ff14;
+   --control-critical-primary-border-default: #e6f0ff14;
+   --control-critical-secondary-background-active: #8da1c433;
+   --control-critical-secondary-background-default: #8da1c41f;
+   --control-critical-secondary-border-active: #8da1c40a;
+   --control-critical-secondary-border-default: #8da1c40a;
+   --control-icon-only-background-active: #8da1c433;
+   --control-overlay-primary-background-active: #a0c7e9ff;
+   --control-overlay-primary-border-default: #8da1c41f;
+   --control-overlay-secondary-border-default: #8da1c40a;
+   --control-primary-border-active: #e6f0ff14;
+   --control-primary-border-default: #e6f0ff14;
+   --control-secondary-border-active: #8da1c40a;
+   --control-secondary-border-default: #8da1c40a;
+   --custom-status-bubble-bg: #1d2840ff;
+   --datepicker-range-background-default: #e294c466;
+   --datepicker-range-background-hover: #e294c499;
+   --gradient-progress-pill-background: #334872ff;
+   --guild-notifications-bottom-sheet-pill-background: #05070bff;
+   --guild-profile-banner-background-default: #0d131eff;
+   --icon-status-offline: #67a5dbff;
+   --input-text-error-default: #ecf4fbff;
+   --interactive-accent-background-default: #8da1c41f;
+   --interactive-background-default: #8da1c414;
+   --keyword-highlight-background: #8da1c433;
+   --legacy-android-blur-overlay-default: #06090e80;
+   --legacy-blur-fallback-default: #06090ef9;
+   --message-highlight-background-default: #e294c429;
+   --message-highlight-background-hover: #e294c41f;
+   --mobile-android-button-background-ripple: #e6f0ff12;
+   --mobile-legacy-button-secondary-background-default: #334771ff;
+   --mobile-legacy-button-secondary-border-default: #e294c4ff;
+   --mobile-voice-message-recording-spinner-color: #ecf4fbff;
+   --mobile-voice-message-recording-waveform-bar-background: #ecf4fbff;
+   --polls-normal-image-background: #06090eff;
+   --polls-voted-fill: #e294c433;
+   --profile-gradient-role-pill-background: #06090e80;
+   --profile-gradient-role-pill-border: #e6f0ff33;
+   --progressbar-track-background: #8da1c433;
+   --radio-border-default: #8da1c4a3;
+   --reaction-text-reacted-default: #f3c3dfff;
+   --redesign-activity-card-badge-icon: #5fa0d9ff;
+   --redesign-button-tertiary-pressed-text: #91bee5ff;
+   --redesign-input-control-active-bg: #0a0f17ff;
+   --share-chat-input-background: #151d2eff;
+   --slider-track-background: #30446cff;
+   --spine-default: #30446cff;
+   --spoiler-hidden-background: #3487d0ff;
+   --spoiler-revealed-background: #06090eff;
+   --stage-card-pill-bg: #8da1c41f;
+   --switch-border-default: #8da1c433;
+   --switch-border-selected-default: #8da1c41f;
+   --switch-thumb-icon-active: #e294c4ff;
+   --switch-thumb-icon-default: #101623ff;
+   --tablerow-background-default: #8da1c414;
+   --tablerow-background-pressed: #8da1c429;
+   --text-code-comment: #89b9e3ff;
+   --text-code-title: #f3c3dfff;
+   --text-status-offline: #67a5dbff;
+   --theme-locked-blur-fallback: #05070bf5;
+   --thread-channel-spine: #28395aff;
+   --togglebutton-background-selected: #e294c429;
+   --togglebutton-background-selected-active: #8da1c433;
+   --togglebutton-background-selected-hover: #e294c43d;
+   --togglebutton-border-active: #e294c4d6;
+   --togglebutton-critical-icon-default: #ecf4fbff;
+   --togglebutton-critical-icon-hover: #ecf4fbff;
+   --togglebutton-icon-active: #ecf4fbff;
+   --togglebutton-icon-hover: #ecf4fbff;
+   --user-profile-container-background: #8da1c41f;
+   --user-profile-gradient-background: #0d131eff;
+   --voice-channel-user-limit-accent-background: #8da1c433;
+   --voice-channel-user-limit-background: #161e30ff;
+   --voice-channel-user-limit-icon: #a5caeaff;
+   --voice-channel-user-limit-text: #a5caeaff;
+   --voice-video-video-tile-background: #0f152066;
+   --voice-video-video-tile-blur-fallback: #05070b7a;
 }

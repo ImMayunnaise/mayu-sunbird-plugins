@@ -1,6 +1,7 @@
 // @description Give someone a timezone (right click them on PC, hold one of their messages on a phone): their local time shows next to their name
-// @version 1.2.0
+// @version 1.2.1
 // @author Mayu
+// @permissions gateway
 // @min-sunbird 0.8.6
 
 // QuickJS has no time zone database, so each zone is its standard offset plus
@@ -151,13 +152,39 @@ const header = PHONE
       priority: 10,
       render: (ctx) => (settings.headers ? render(ctx) : null),
     });
+/** Who wrote each message, read once from Phoenix's cache. @type {Map<string, string | null>} */
+const authors = new Map();
+
+/**
+ * Phones hand a message's accessory its id but not the message, so the author
+ * comes from Phoenix's cache (keys are `<channel>:<message>`, padded to 20).
+ * @param {string} messageId
+ */
+async function authorOf(messageId) {
+  if (authors.has(messageId)) return authors.get(messageId) ?? null;
+  let author = null;
+  try {
+    const rows = await phoenix.stores.sql(
+      "SELECT json_extract(CAST(v AS TEXT), '$.author.id') AS a FROM messages WHERE k LIKE ? LIMIT 1",
+      `%:${messageId.padStart(20, "0")}`,
+    );
+    author = rows[0]?.a ? String(rows[0].a) : null;
+  } catch (err) {
+    phoenix.log.warn(`timezones: reading the cache: ${err}`);
+  }
+  if (authors.size > 5000) authors.clear();
+  authors.set(messageId, author);
+  return author;
+}
+
 const accessory = PHONE
   ? phoenix.ui.addMessageAccessory({
       placement: "header",
       priority: 10,
-      render: (ctx) => {
-        const author = ctx.message?.author?.id;
-        return settings.headers && author ? render({ userId: author }) : null;
+      async render(ctx) {
+        if (!settings.headers || phoenix.storage.keys().length === 0) return null;
+        const author = ctx.message?.author?.id ?? (ctx.messageId ? await authorOf(ctx.messageId) : null);
+        return author ? render({ userId: author }) : null;
       },
     })
   : undefined;

@@ -768,6 +768,35 @@ fn open(data: Data) -> Result<(), String> {
    Ok(())
 }
 
+/// The server a message was sent in. Phones may hand over a message without
+/// it, so it is looked up in Phoenix's cache: messages are kept as
+/// `<channel>:<message>` and channels as `<server>:<channel>` (server zero
+/// for DMs), all padded to 20 digits.
+async fn guild_of(message: &Message) -> Option<u64> {
+   if let Some(guild) = message.guild().filter(|&g| g != 0) {
+      return Some(guild);
+   }
+   let mut channel = message.channel();
+   if channel.is_none() {
+      let id = message.id()?;
+      let rows = sql(
+         "SELECT k FROM messages WHERE k LIKE ? LIMIT 1".to_owned(),
+         vec![format!("%:{}", pad(id))],
+      )
+      .await
+      .ok()?;
+      channel = first(&rows)?.split(':').next()?.parse().ok();
+   }
+   let rows = sql(
+      "SELECT k FROM channels WHERE k LIKE ? LIMIT 1".to_owned(),
+      vec![format!("%:{}", pad(channel?))],
+   )
+   .await
+   .ok()?;
+   let guild: u64 = first(&rows)?.split(':').next()?.parse().ok()?;
+   (guild != 0).then_some(guild)
+}
+
 /// Loads a server's roles and opens the window (a page of its own on a phone).
 async fn show(id: u64) {
    PAGE.set(None);
@@ -797,7 +826,7 @@ struct ServerRoles;
 #[sunbird_sdk::plugin(
    grants: [gateway, discord_read],
    description: "Right click a server (on a phone, hold a message in it): every role, its permissions and members, and the roles with risky permissions",
-   version: "1.1.0",
+   version: "1.1.1",
    author: "Mayu",
 )]
 impl Plugin for ServerRoles {
@@ -814,8 +843,12 @@ impl Plugin for ServerRoles {
       };
       // Phones have no right click menu on servers: there the row goes in the
       // long-press menu of messages sent in a server.
-      let action = if matches!(running_on(), Platform::Android | Platform::Ios) {
-         add_message_action(MENU, &MessageAction { conditional: true, ..row })
+      let action = if phone() {
+         // Desktop's Mana icon names mean nothing to the phone menu.
+         add_message_action(MENU, &MessageAction {
+            row: Choice { icon: None, ..row.row },
+            ..row
+         })
       } else {
          add_menu_action(MENU, MenuTarget::Guild, &row)
       }
@@ -828,14 +861,10 @@ impl Plugin for ServerRoles {
       show(id).await;
    }
 
-   fn action_visible(_tag: u32, message: &Message) -> bool {
-      message.guild().is_some()
-   }
-
    async fn message_action(_tag: u32, _child: Option<u32>, message: &Message) {
-      match message.guild() {
+      match guild_of(message).await {
          Some(id) => show(id).await,
-         None => toast("This message isn't in a server"),
+         None => toast("Hold a message in a server to see its roles"),
       }
    }
 

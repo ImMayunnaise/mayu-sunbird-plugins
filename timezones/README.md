@@ -18,5 +18,5 @@ Daylight saving time is handled for Europe, North America, Australia and New Zea
 
 ## What it accesses
 
-Nothing: it only stores the timezones you pick, on your computer. No permission needed.
+It only stores the timezones you pick, on your device. `gateway`: on a phone it reads who wrote a message from Discord's own cache, to show their time next to it. Nothing is sent anywhere.
 Needs Sunbird 0.8.6 or newer, on PC or phone.
