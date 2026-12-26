@@ -45,8 +45,16 @@ To update, install the new file the same way: it replaces the old one.
 
 | Theme | Works on |
 |---|---|
+| [Elaina - Ashen Wanderer](themes/elaina-ashen-wanderer.theme.css): a sunset city that follows the time of day, shooting stars for new messages, mentions and DMs, stardust under the mouse | 🖥️ PC |
 | [Elaina - Skyward](themes/elaina-skyward): Elaina on her broom above a snowy valley, animated: wind in her hair and cape, falling snow, mist, gusts, birds, and light and weather that follow the time of day | 🖥️ PC |
 | [Elaina - Skyward (phone)](themes/elaina-skyward-phone.theme.css): icy night blue, sky blue text and the pink of Elaina's ribbon | 📱 Phone |
+
+**Elaina - Ashen Wanderer** needs the [shader-background](https://github.com/sunbird-tools/plugins) plugin
+(allow its native code when Sunbird asks). In **Sunbird > Themes**, import its link (its picture is inside
+the file, and it updates itself when a new version comes out):
+`https://raw.githubusercontent.com/ImMayunnaise/majo-atelier/main/themes/elaina-ashen-wanderer.theme.css`
+Background art: "イレイナ" by RH (TouhouRH), [pixiv.net/artworks/78104901](https://www.pixiv.net/artworks/78104901), all credit to them.
+With [Elaina Sky](elaina-sky), its accent follows the sky.
 
 **Elaina - Skyward (PC)** needs the [shader-background](https://github.com/sunbird-tools/plugins) plugin
 (allow its native code when Sunbird asks). In **Sunbird > Themes**, import this ZIP from its link:
