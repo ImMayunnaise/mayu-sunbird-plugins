@@ -1,6 +1,6 @@
-# Mayu's Sunbird plugins
+# Majo Atelier
 
-Plugins for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
+Mayu's plugins and themes for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
 They need Sunbird 0.8.6 or newer.
 
 | Plugin | What it does | Kind | Works on |
@@ -37,7 +37,7 @@ by holding a message instead.
 Discord open **Sunbird > Plugins**, press **+ File** and pick it.
 
 **From a link** (`.js` plugins): press **+ URL** and paste the plugin's raw link, for example
-`https://raw.githubusercontent.com/ImMayunnaise/mayu-sunbird-plugins/main/timezones/timezones.js`.
+`https://raw.githubusercontent.com/ImMayunnaise/majo-atelier/main/timezones/timezones.js`.
 
 To update, install the new file the same way: it replaces the old one.
 
@@ -49,7 +49,7 @@ To update, install the new file the same way: it replaces the old one.
 
 Phones only take a theme's colors (no pictures or layout). To install one, in **Sunbird > Themes**
 import its raw link:
-`https://raw.githubusercontent.com/ImMayunnaise/mayu-sunbird-plugins/main/themes/elaina-skyward-phone.theme.css`
+`https://raw.githubusercontent.com/ImMayunnaise/majo-atelier/main/themes/elaina-skyward-phone.theme.css`
 
 <p>
 <img src="themes/screenshots/phone-chat.jpg" width="240" alt="A chat with the phone theme">
