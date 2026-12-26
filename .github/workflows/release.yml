@@ -28,10 +28,15 @@ jobs:
       - name: Build
         run: |
           mkdir -p dist
-          for crate in */Cargo.toml; do plugin-pack "$(dirname "$crate")/" --out dist; done
+          for crate in */Cargo.toml; do plugin-pack "$(dirname "$crate")/" --out dist | tee -a wasm-manifests.jsonl; done
           cp */*.js dist/
+          # The plugin index Sunbird reads when this repo is added as a plugin repository.
+          python3 .github/tools/index.py dist wasm-manifests.jsonl
           # Themes with pictures go out as ZIPs, which Sunbird imports from a file or link.
-          for dir in themes/*/; do (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/dist/$(basename "$dir").zip" . -x 'screenshots/*'); done
+          for dir in themes/*/; do
+            [ "$(basename "$dir")" = screenshots ] && continue
+            (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/dist/$(basename "$dir").zip" .)
+          done
 
       - uses: actions/upload-artifact@v4
         with:

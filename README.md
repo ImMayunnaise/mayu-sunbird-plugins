@@ -33,13 +33,18 @@ by holding a message instead.
 
 ## Install
 
+**As a plugin repository (recommended, updates itself):** in **Sunbird > Plugins**, open
+**Plugin Repositories**, press **Add repository** and type `ImMayunnaise/majo-atelier`. Every
+plugin here then shows in the catalog, ready to install, and updates itself when a new release
+comes out.
+
 **From a file:** download the plugin's `.wasm` or `.js` from [Releases](../../releases), then in
 Discord open **Sunbird > Plugins**, press **+ File** and pick it.
 
 **From a link** (`.js` plugins): press **+ URL** and paste the plugin's raw link, for example
 `https://raw.githubusercontent.com/ImMayunnaise/majo-atelier/main/timezones/timezones.js`.
 
-To update, install the new file the same way: it replaces the old one.
+To update a plugin installed from a file or link, install the new one the same way: it replaces the old one.
 
 Plugins installed from a file show as unverified: that's normal. The source of each one is in its
 folder, so you can read exactly what it does.
