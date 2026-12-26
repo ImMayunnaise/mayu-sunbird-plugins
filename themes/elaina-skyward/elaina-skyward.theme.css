@@ -2,7 +2,7 @@
  * @name Elaina - Skyward
  * @description Elaina on her broom above a snowy valley, with her hair and cape in the wind, falling snow, drifting mist, gusts, birds and a mouse parallax. The light and the weather follow the real time of day: calm at dawn, snow by day, a storm in the afternoon. Wallpaper by 夜莺Night (Wallpaper Engine), art by あずーる Azure, shared with 夜莺Night's permission.
  * @author Mayu
- * @version 2.1.0
+ * @version 2.1.1
  * @param brightness number 1 0.3..1.3 Brightness of the picture
  * @param chat_shade number 0.45 0..0.95 Frosted glass behind the chat
  * @param side_shade number 0.62 0..0.95 Frosted glass behind the channel and member lists
@@ -12,8 +12,7 @@
  * @param wind number 1 0..2 Wind: hair, cape, snow and gusts (0 = calm)
  * @param birds switch on Birds crossing the sky in the calm of the morning
  * @param mouse_snow switch on Snow stirred up by the mouse
- * @param messages select server|everywhere|off New messages: this server (needs the Elaina Sky plugin), every server, or none
- * @param alerts switch on DMs and mentions, from every server
+ * @param messages select server|everywhere|dms-and-mentions|off Effects for: messages in this server (needs the Elaina Sky plugin) or every server, plus DMs and mentions from everywhere; only DMs and mentions; or nothing
  * @param ping number 0 0..1000 Set by the Elaina Sky plugin (leave it)
  * @param focus_x number 0.62 0..1 Picture framing (0 = left, 1 = right)
  * @param text_color color #b8dcf5 Text: messages
@@ -1225,9 +1224,10 @@
             msgSeed=anywhere.a;
         }
 
-        let alerts=sunbird.param.alerts;
-        let dmAge=select(1e6, sunbird.dm, alerts > 0.5);
-        let mnAge=select(1e6, sunbird.mention, alerts > 0.5);
+        // DMs and mentions show unless effects are off
+        let alerts=mode !=3u;
+        let dmAge=select(1e6, sunbird.dm, alerts);
+        let mnAge=select(1e6, sunbird.mention, alerts);
         let dmSeed=floor((time - dmAge) * 10.0) + 0.5;
         let mnSeed=floor((time - mnAge) * 10.0) + 0.25;
         let ns=sky * (1.0 - shade * 0.4);
