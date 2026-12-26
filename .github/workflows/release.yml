@@ -30,6 +30,8 @@ jobs:
           mkdir -p dist
           for crate in */Cargo.toml; do plugin-pack "$(dirname "$crate")/" --out dist; done
           cp */*.js dist/
+          # Themes with pictures go out as ZIPs, which Sunbird imports from a file or link.
+          for dir in themes/*/; do (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/dist/$(basename "$dir").zip" . -x 'screenshots/*'); done
 
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,1271 @@
+/**
+ * @name Elaina - Skyward
+ * @description Elaina on her broom above a snowy valley, with her hair and cape in the wind, falling snow, drifting mist, gusts, birds and a mouse parallax. The light and the weather follow the real time of day: calm at dawn, snow by day, a storm in the afternoon. Wallpaper by 夜莺Night (Wallpaper Engine), art by あずーる Azure, shared with 夜莺Night's permission.
+ * @author Mayu
+ * @version 2.1.0
+ * @param brightness number 1 0.3..1.3 Brightness of the picture
+ * @param chat_shade number 0.45 0..0.95 Frosted glass behind the chat
+ * @param side_shade number 0.62 0..0.95 Frosted glass behind the channel and member lists
+ * @param sky_time select auto|day|afternoon|dusk|night|dawn Time of day (auto follows your clock)
+ * @param snow number 1 0..2 Snowfall (0 = none; heavier in the afternoon storm)
+ * @param mist number 0.8 0..1 Mist and veiled sun
+ * @param wind number 1 0..2 Wind: hair, cape, snow and gusts (0 = calm)
+ * @param birds switch on Birds crossing the sky in the calm of the morning
+ * @param mouse_snow switch on Snow stirred up by the mouse
+ * @param messages select server|everywhere|off New messages: this server (needs the Elaina Sky plugin), every server, or none
+ * @param alerts switch on DMs and mentions, from every server
+ * @param ping number 0 0..1000 Set by the Elaina Sky plugin (leave it)
+ * @param focus_x number 0.62 0..1 Picture framing (0 = left, 1 = right)
+ * @param text_color color #b8dcf5 Text: messages
+ * @param muted_color color #a9b6cc Text: secondary
+ * @param accent color #e294c4 Accent: the pink of her ribbon (outlines, selected, mentions, buttons)
+ * @mode dark
+ * @image valley url('elaina-skyward-valley.jpg')
+ * @image cast url('elaina-skyward-cast.png')
+ * @image masks url('elaina-skyward-masks.png')
+ */
+
+:root {
+    --app-frame-background: rgb(0 0 0 / 0%);
+
+    /* Surfaces: very translucent so the animated background shows through */
+    --bg-tertiary: rgb(13 19 28 / 16%);
+    --bg-secondary: rgb(13 19 28 / 12%);
+    --bg-primary: rgb(11 16 24 / 10%);
+    --bg-elevated: rgb(19 27 38 / 96%);
+    --modal-background: rgb(17 24 34 / 98%);
+
+    /* Accent: the pink ribbon of her hat */
+    --accent-color: var(--param-accent);
+
+    /* Text: lavender-blue body, cream-pink names and titles (her hair at sunset), lilac secondary */
+    --text-normal: var(--param-text_color);
+    --text-default: var(--param-text_color);
+    --text-strong: color-mix(in srgb, var(--param-text_color) 35%, #ffffff);
+    --text-muted: var(--param-muted_color);
+
+    --ui-border-color: color-mix(in hsl, var(--param-accent) 24%, transparent);
+
+    --header-primary: color-mix(in srgb, var(--param-text_color) 35%, #ffffff);
+    --header-secondary: var(--param-muted_color);
+    --text-link: color-mix(in hsl, var(--param-accent) 60%, #ffffff);
+
+    --channels-default: #bdcde5;
+    --channel-icon: #afc5e7;
+
+    --interactive-normal: #cad7ea;
+    --interactive-hover: #ffffff;
+    --interactive-active: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+    --interactive-muted: #7a8ca7;
+
+    --background-modifier-hover: color-mix(in hsl, var(--param-accent) 12%, transparent);
+    --background-modifier-active: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --background-modifier-selected: color-mix(in hsl, var(--param-accent) 24%, transparent);
+    --background-modifier-accent: var(--ui-border-color);
+
+    --button-filled-brand-background: color-mix(in hsl, var(--param-accent) 86%, #000000);
+    --button-filled-brand-background-hover: color-mix(in hsl, var(--param-accent) 95%, #000000);
+    --button-filled-brand-background-active: color-mix(in hsl, var(--param-accent) 66%, #000000);
+    --button-filled-brand-text: #ffffff;
+    --control-primary-background-default: color-mix(in hsl, var(--param-accent) 86%, #000000);
+    --control-primary-background-hover: color-mix(in hsl, var(--param-accent) 95%, #000000);
+    --control-primary-background-active: color-mix(in hsl, var(--param-accent) 66%, #000000);
+    --control-primary-text-default: #ffffff;
+
+    --channeltextarea-background: rgb(17 24 34 / 88%);
+    --input-background: rgb(17 24 34 / 88%);
+    --input-placeholder-text-default: #8f9db3;
+
+    --mention-foreground: color-mix(in hsl, var(--param-accent) 31%, #ffffff);
+    --mention-background: color-mix(in hsl, var(--param-accent) 30%, transparent);
+
+    --scrollbar-thin-thumb: color-mix(in hsl, var(--param-accent) 64%, #000000);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: color-mix(in hsl, var(--param-accent) 64%, #000000);
+    --scrollbar-auto-track: #111822;
+
+    --brand-experiment: var(--accent-color);
+    --brand-experiment-560: color-mix(in hsl, var(--param-accent) 86%, #000000);
+    --brand-experiment-600: color-mix(in hsl, var(--param-accent) 66%, #000000);
+    --brand-500: var(--param-accent);
+    --brand-560: color-mix(in hsl, var(--param-accent) 95%, #000000);
+    --brand-600: color-mix(in hsl, var(--param-accent) 66%, #000000);
+
+    /* ---------------------------------------------------------------
+       Direct Phoenix (Mana) tokens. Sunbird applies any variable whose
+       name matches one of Discord's own colour tokens, and these win
+       over the shorthand ones above. Unknown names are simply ignored.
+       --------------------------------------------------------------- */
+
+    /* Text */
+    --text-subtle: #a1b2cb;
+    --text-brand: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+    --text-feedback-positive: #8fe0b8;
+    --text-feedback-critical: #f07a9a;
+    --text-feedback-warning: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+    --redesign-channel-name-text: #f4f7fd;
+    --tab-label-text-focused: #f4f7fd;
+    --badge-common-text: #d1def2;
+    --badge-secondary-text: #d1def2;
+
+    /* Icons (channel icons, toolbar, sidebar) */
+    --icon-default: #cad7ea;
+    --icon-strong: #f4f7fd;
+    --icon-muted: #afc5e7;
+    --icon-subtle: #97adcf;
+    --icon-brand: var(--param-accent);
+    --interactive-icon-default: #b5c5de;
+    --interactive-icon-hover: #f4f7fd;
+    --interactive-icon-active: #ffffff;
+    --interactive-text-default: #cad7ea;
+    --interactive-text-hover: #f4f7fd;
+    --interactive-text-active: #ffffff;
+    --interactive-text-muted: #8b9db7;
+    --control-secondary-icon-default: #cad7ea;
+    --control-secondary-icon-hover: #f4f7fd;
+    --control-secondary-icon-active: #ffffff;
+    --control-secondary-text-default: #cad7ea;
+    --control-secondary-text-hover: #f4f7fd;
+    --control-secondary-text-active: #ffffff;
+    --control-icon-only-icon-hover: #f4f7fd;
+    --control-icon-only-icon-active: #ffffff;
+    --button-outline-primary-text: #d1def2;
+
+    /* Borders */
+    --border-faint: color-mix(in hsl, var(--param-accent) 10%, transparent);
+    --border-subtle: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --border-normal: color-mix(in hsl, var(--param-accent) 28%, transparent);
+    --border-strong: color-mix(in hsl, var(--param-accent) 42%, transparent);
+
+    /* Message bar and inputs */
+    --chat-input-container-background: rgb(17 24 34 / 88%);
+    --input-background-default: rgb(17 24 34 / 88%);
+    --input-border-default: color-mix(in hsl, var(--param-accent) 40%, transparent);
+
+    /* Cards and pop-ups (opaque so they stay readable) */
+    --card-background-default: rgb(23 31 43 / 92%);
+    --card-primary-bg: rgb(23 31 43 / 92%);
+    --card-secondary-bg: rgb(28 38 53 / 92%);
+    --modal-footer-background: #151c28;
+    --modal-layer-scrim: rgb(7 11 17 / 82%);
+
+    /* Status colours: sky blue online, sunset peach idle, hat violet do not disturb, silver offline */
+    --status-positive: #8fe0b8;
+    --status-danger: #f07a9a;
+    --status-warning: var(--param-accent);
+    --status-online: #7fd4ff;
+    --status-idle: #ffb38a;
+    --status-dnd: #b07cff;
+    --status-offline: #a8b0bc;
+    --status-streaming: #a07cff;
+
+    /* Mentions and unread badges */
+    --background-mentioned: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --background-mentioned-hover: color-mix(in hsl, var(--param-accent) 24%, transparent);
+    --badge-notification-background: #f07a9a;
+
+    /* ---- Exact Phoenix tokens, from the token list of the client itself ---- */
+    --icon-status-online: #7fd4ff;
+    --icon-status-idle: #ffb38a;
+    --icon-status-dnd: #b07cff;
+    --icon-status-offline: #a8b0bc;
+    --text-status-online: #7fd4ff;
+    --text-status-idle: #ffb38a;
+    --text-status-dnd: #b07cff;
+    --text-status-offline: #a8b0bc;
+    --status-online: #7fd4ff;
+    --status-speaking: #8fe0b8;
+    --status-positive-background: rgb(143 224 184 / 18%);
+    --status-positive-text: #8fe0b8;
+    --status-warning-background: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --status-warning-text: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+    --badge-notification-background: #f07a9a;
+    --badge-notification-text: #ffffff;
+    --badge-notification-border: #f07a9a;
+    --badge-critical-background: #f07a9a;
+    --badge-critical-text: #ffffff;
+    --badge-critical-border: #f07a9a;
+    --badge-primary-background: var(--param-accent);
+    --badge-primary-text: #ffffff;
+    --badge-primary-border: var(--param-accent);
+    --badge-secondary-background: color-mix(in hsl, var(--param-accent) 22%, transparent);
+    --badge-secondary-border: color-mix(in hsl, var(--param-accent) 35%, transparent);
+    --badge-common-background: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --badge-common-border: color-mix(in hsl, var(--param-accent) 30%, transparent);
+    --badge-success-background: rgb(143 224 184 / 20%);
+    --badge-success-text: #8fe0b8;
+    --badge-success-border: rgb(143 224 184 / 40%);
+    --badge-warning-background: color-mix(in hsl, var(--param-accent) 20%, transparent);
+    --badge-warning-text: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+    --badge-warning-border: color-mix(in hsl, var(--param-accent) 40%, transparent);
+    --background-feedback-notification: #f07a9a;
+    --icon-feedback-notification: #f07a9a;
+    --background-feedback-critical: rgb(240 122 154 / 18%);
+    --background-feedback-positive: rgb(143 224 184 / 18%);
+    --background-feedback-warning: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --background-feedback-info: rgb(140 200 255 / 18%);
+    --text-feedback-info: #8cc8ff;
+    --icon-feedback-critical: #f07a9a;
+    --icon-feedback-positive: #8fe0b8;
+    --icon-feedback-warning: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+    --icon-feedback-info: #8cc8ff;
+    --border-feedback-critical: #f07a9a;
+    --border-feedback-positive: #8fe0b8;
+    --border-feedback-warning: var(--param-accent);
+    --border-feedback-info: #8cc8ff;
+    --notice-background-critical: rgb(240 122 154 / 22%);
+    --notice-text-critical: #ffd6e1;
+    --notice-background-info: rgb(140 200 255 / 20%);
+    --notice-text-info: #d9ecff;
+    --notice-background-positive: rgb(143 224 184 / 20%);
+    --notice-text-positive: #d8f7e8;
+    --notice-background-warning: color-mix(in hsl, var(--param-accent) 20%, transparent);
+    --notice-text-warning: color-mix(in hsl, var(--param-accent) 27%, #ffffff);
+    --inlinenotice-border-critical: #f07a9a;
+    --inlinenotice-border-info: #8cc8ff;
+    --inlinenotice-border-positive: #8fe0b8;
+    --inlinenotice-border-warning: var(--param-accent);
+    --toast-critical-background: #3a1a2a;
+    --toast-critical-border: #f07a9a;
+    --toast-success-background: #163028;
+    --toast-success-border: #8fe0b8;
+    --control-critical-primary-background-default: #d9577c;
+    --control-critical-primary-background-hover: #e66a8d;
+    --control-critical-primary-background-active: #bf4669;
+    --control-critical-primary-text-default: #ffffff;
+    --control-critical-secondary-text-default: #f07a9a;
+    --control-critical-secondary-icon-default: #f07a9a;
+    --message-background-hover: color-mix(in hsl, var(--param-accent) 8%, transparent);
+    --message-mentioned-background-default: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --message-mentioned-background-hover: color-mix(in hsl, var(--param-accent) 24%, transparent);
+    --keyword-highlight-background: rgb(242 196 109 / 30%);
+    --embed-background: rgb(20 28 40 / 82%);
+    --embed-background-alternate: rgb(26 35 49 / 82%);
+    --spoiler-hidden-background: color-mix(in hsl, var(--param-accent) 32%, #000000);
+    --spoiler-hidden-background-hover: color-mix(in hsl, var(--param-accent) 40%, #000000);
+    --spoiler-revealed-background: color-mix(in hsl, var(--param-accent) 16%, transparent);
+    --textbox-markdown-syntax: #9aafcf;
+    --chat-text-muted: #a1b2cb;
+    --channel-text-area-placeholder: #8f9db3;
+    --input-text-default: var(--param-text_color);
+    --input-icon-default: #b5c5de;
+    --input-border-hover: color-mix(in hsl, var(--param-accent) 45%, transparent);
+    --input-border-active: var(--param-accent);
+    --border-focus: var(--param-accent);
+    --border-muted: color-mix(in hsl, var(--param-accent) 12%, transparent);
+    --reaction-background-default: rgb(28 38 53 / 70%);
+    --reaction-background-hover: rgb(37 50 70 / 80%);
+    --reaction-background-active: rgb(45 60 83 / 85%);
+    --reaction-background-reacted-default: color-mix(in hsl, var(--param-accent) 28%, transparent);
+    --reaction-background-reacted-hover: color-mix(in hsl, var(--param-accent) 36%, transparent);
+    --reaction-border-default: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --reaction-border-hover: color-mix(in hsl, var(--param-accent) 40%, transparent);
+    --reaction-border-active: var(--param-accent);
+    --reaction-border-reacted-default: var(--param-accent);
+    --reaction-text-default: #cad7ea;
+    --reaction-text-hover: #f4f7fd;
+    --reaction-text-active: #ffffff;
+    --reaction-text-reacted-default: #f4f7fd;
+    --background-code: rgb(15 21 30 / 85%);
+    --background-code-addition: rgb(143 224 184 / 16%);
+    --background-code-deletion: rgb(240 122 154 / 16%);
+    --text-code: var(--param-text_color);
+    --text-code-keyword: #c7a6ff;
+    --text-code-string: #8fe0b8;
+    --text-code-number: #f2c46d;
+    --text-code-comment: #8b9db7;
+    --text-code-title: #8cc8ff;
+    --text-code-attribute: #f7a8c4;
+    --text-code-property: #f7a8c4;
+    --text-code-type: #ffd28a;
+    --text-code-builtin: #ffd28a;
+    --text-code-variable: #e4e7ff;
+    --text-code-tag: #f07a9a;
+    --text-code-operator: #cad7ea;
+    --text-code-link: color-mix(in hsl, var(--param-accent) 60%, #ffffff);
+    --text-code-regexp: #8cc8ff;
+    --text-code-section: #c7a6ff;
+    --text-code-bullet: #f2c46d;
+    --text-code-decorator: #f7a8c4;
+    --text-code-escape: #f2c46d;
+    --text-code-namespace: #8cc8ff;
+    --text-code-addition: #8fe0b8;
+    --text-code-deletion: #f07a9a;
+    --text-code-error: #f07a9a;
+    --switch-background-default: color-mix(in hsl, var(--param-accent) 41%, #000000);
+    --switch-background-hover: color-mix(in hsl, var(--param-accent) 47%, #000000);
+    --switch-background-selected-default: var(--param-accent);
+    --switch-background-selected-hover: color-mix(in hsl, var(--param-accent) 91%, #ffffff);
+    --switch-thumb-background-default: #e4e7ff;
+    --switch-thumb-background-selected-default: #ffffff;
+    --switch-thumb-icon-active: var(--param-accent);
+    --checkbox-background-selected-default: var(--param-accent);
+    --checkbox-background-selected-hover: color-mix(in hsl, var(--param-accent) 91%, #ffffff);
+    --checkbox-border-selected-default: var(--param-accent);
+    --checkbox-border-default: rgb(189 205 229 / 50%);
+    --checkbox-border-hover: #bdcde5;
+    --radio-background-selected-default: var(--param-accent);
+    --radio-border-selected-default: var(--param-accent);
+    --radio-border-default: rgb(189 205 229 / 50%);
+    --radio-foreground-default: #ffffff;
+    --slider-track-background: color-mix(in hsl, var(--param-accent) 41%, #000000);
+    --slider-indicator-background: var(--param-accent);
+    --progressbar-track-background: color-mix(in hsl, var(--param-accent) 41%, #000000);
+    --progressbar-indicator-background: var(--param-accent);
+    --tabs-indicator-default: var(--param-accent);
+    --tab-label-text-default: #bdcde5;
+    --user-profile-overlay-background: rgb(20 28 40 / 90%);
+    --user-profile-overlay-background-hover: rgb(28 38 53 / 92%);
+    --user-profile-container-background: rgb(17 24 34 / 94%);
+    --user-profile-toolbar-background: rgb(20 28 40 / 94%);
+    --user-profile-toolbar-border: color-mix(in hsl, var(--param-accent) 25%, transparent);
+    --user-profile-border: color-mix(in hsl, var(--param-accent) 30%, transparent);
+    --user-profile-about-me-heading-text: #f4f7fd;
+    --user-profile-note-background-focus: rgb(28 38 53 / 90%);
+    --user-profile-activity-toolbar-background: rgb(20 28 40 / 90%);
+    --user-profile-background-hover: color-mix(in hsl, var(--param-accent) 12%, transparent);
+    --profile-gradient-section-box: rgb(20 28 40 / 70%);
+    --profile-gradient-note-background: rgb(20 28 40 / 70%);
+    --profile-gradient-role-pill-background: rgb(28 38 53 / 80%);
+    --profile-gradient-role-pill-border: color-mix(in hsl, var(--param-accent) 30%, transparent);
+    --card-secondary-background-default: rgb(28 38 53 / 90%);
+    --card-secondary-background-active: rgb(37 50 70 / 92%);
+    --card-border-default: color-mix(in hsl, var(--param-accent) 20%, transparent);
+    --card-muted-bg: rgb(20 28 40 / 80%);
+    --custom-status-bubble-bg: rgb(28 38 53 / 92%);
+    --background-surface-high: rgb(23 31 43 / 96%);
+    --background-surface-higher: rgb(28 38 53 / 97%);
+    --background-surface-highest: rgb(34 45 62 / 98%);
+    --background-scrim: rgb(7 11 17 / 80%);
+    --background-scrim-lightbox: rgb(7 11 17 / 92%);
+    --icon-voice-connected: #8fe0b8;
+    --text-voice-connected: #8fe0b8;
+    --icon-voice-speaking: #8fe0b8;
+    --text-voice-speaking: #8fe0b8;
+    --icon-voice-disconnected: #f07a9a;
+    --text-voice-disconnected: #f07a9a;
+    --icon-voice-muted: #f07a9a;
+    --border-voice-muted: #f07a9a;
+    --voice-channel-user-limit-background: color-mix(in hsl, var(--param-accent) 32%, #000000);
+    --voice-channel-user-limit-text: #e4e7ff;
+    --voice-channel-user-limit-accent-background: var(--param-accent);
+    --icon-link: color-mix(in hsl, var(--param-accent) 60%, #ffffff);
+    --redesign-channel-name-muted-text: #7a8ca7;
+    --messages-item-channel-text-default: #bdcde5;
+    --guild-folder-background: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --spine-default: color-mix(in hsl, var(--param-accent) 30%, transparent);
+    --thread-channel-spine: color-mix(in hsl, var(--param-accent) 35%, transparent);
+    --chat-border: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --interactive-background-hover: color-mix(in hsl, var(--param-accent) 12%, transparent);
+    --interactive-background-active: color-mix(in hsl, var(--param-accent) 18%, transparent);
+    --interactive-background-selected: color-mix(in hsl, var(--param-accent) 24%, transparent);
+    --interactive-accent-background-default: var(--param-accent);
+    --interactive-accent-background-hover: color-mix(in hsl, var(--param-accent) 91%, #ffffff);
+    --interactive-accent-background-active: color-mix(in hsl, var(--param-accent) 91%, #000000);
+    --interactive-accent-background-selected: var(--param-accent);
+    --background-mod-subtle: color-mix(in hsl, var(--param-accent) 10%, transparent);
+    --background-mod-normal: color-mix(in hsl, var(--param-accent) 16%, transparent);
+    --background-mod-strong: color-mix(in hsl, var(--param-accent) 24%, transparent);
+    --control-brand-foreground: color-mix(in hsl, var(--param-accent) 60%, #ffffff);
+    --control-brand-foreground-new: color-mix(in hsl, var(--param-accent) 60%, #ffffff);
+    --polls-voted-fill: color-mix(in hsl, var(--param-accent) 35%, transparent);
+    --polls-victor-fill: rgb(242 196 109 / 35%);
+}
+
+/* ---------------------------------------------------------------
+   Element rules (Sunbird 0.8.2+). Phoenix has no DOM: these match
+   the IDs Discord gives its containers (found with Sunbird DevTools >
+   Elements). Unknown IDs are simply ignored.
+   --------------------------------------------------------------- */
+
+/* Soft rounded panels with a thin pink outline, like the C.C. theme */
+#sidebar-nav,
+#member-list-aside,
+#chat-pane {
+    border-radius: 14px;
+    border: 1px solid color-mix(in hsl, var(--param-accent) 20%, transparent);
+}
+
+/* Your account panel, bottom left */
+#user-panels {
+    background: rgb(18 26 38 / 72%);
+    border-radius: 12px;
+    border: 1px solid color-mix(in hsl, var(--param-accent) 32%, transparent);
+}
+
+/* Message bar: rounded, one pink outline (it comes from the input tokens) */
+#composer-area > div:not([id]):not(:nth-child(3)),
+#composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) {
+    border-radius: 14px;
+}
+
+/* A thin line under the channel header */
+#channel-header {
+    border: 1px solid color-mix(in hsl, var(--param-accent) 22%, transparent);
+    border-width: 0 0 1px 0;
+}
+
+/* Home button logo, and the add / discover server icons, in pink */
+#home-face::icon,
+#home-face svg,
+#home svg {
+    color: color-mix(in hsl, var(--param-accent) 60%, #ffffff);
+}
+
+#rail-add svg,
+#rail-discover svg {
+    color: color-mix(in hsl, var(--param-accent) 72%, #ffffff);
+}
+
+/* Timestamps next to names */
+#message-time-text::text {
+    color: var(--param-muted_color);
+}
+
+/* Profile pop-outs and the settings sidebar: rounded and outlined */
+#profile-popout {
+    border-radius: 14px;
+    border: 1px solid color-mix(in hsl, var(--param-accent) 35%, transparent);
+}
+
+#user-settings-sidebar {
+    border-radius: 12px;
+    border: 1px solid color-mix(in hsl, var(--param-accent) 22%, transparent);
+}
+
+/* Link embeds: rounded corners */
+#embed-article-* {
+    border-radius: 8px;
+}
+
+/* New messages bar: floating, rounded, in pink (instead of Discord's blue) */
+#new-messages-bar-controls {
+    top: 8px;
+}
+
+#new-messages-bar-frame {
+    background: color-mix(in hsl, color-mix(in hsl, var(--param-accent) 86%, #000000) 92%, transparent);
+    border-radius: 10px;
+}
+
+#mark-as-read:hover {
+    background: color-mix(in hsl, var(--param-accent) 95%, transparent);
+}
+
+/* Fonts without a plugin: Discord's own families stand for installed ones.
+   Left out on their own if the font isn't installed (the font-changer
+   plugin wins if you use it). */
+@font-face {
+    font-family: "gg sans";
+    src: local("Zen Maru Gothic");
+}
+
+@font-face {
+    font-family: "gg sans mono";
+    src: local("JetBrains Mono");
+}
+
+
+@shader background {
+
+    // Settings live in Sunbird > Themes (the @param tags in the header).
+
+    const PI: f32=3.14159265;
+
+    fn hash21(p: vec2f) ->f32 {
+        var q=fract(p * vec2f(123.34, 456.21));
+        q=q+vec2f(dot(q, q + vec2f(45.32)));
+        return fract(q.x * q.y);
+    }
+
+    fn hash22(p: vec2f) ->vec2f {
+        let a=hash21(p);
+        return vec2f(a, hash21(p + vec2f(a * 17.0, 3.1)));
+    }
+
+    fn noise(p: vec2f) ->f32 {
+        let i=floor(p);
+        let f=fract(p);
+        let u=f * f * (3.0 - 2.0 * f);
+        let a=hash21(i);
+        let b=hash21(i + vec2f(1.0, 0.0));
+        let c=hash21(i + vec2f(0.0, 1.0));
+        let d=hash21(i + vec2f(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+
+    fn fbm(p: vec2f) ->f32 {
+        var s=0.0;
+        var a=0.5;
+        var q=p;
+
+        for (var i=0; i < 4; i +=1) {
+            s+=a * noise(q);
+            q=q * 2.03 + vec2f(17.1, 9.4);
+            a *=0.5;
+        }
+
+        return s;
+    }
+
+    fn segDist(p: vec2f, a: vec2f, b: vec2f) ->vec2f {
+        let pa=p - a;
+        let ba=b - a;
+        let k=clamp(dot(pa, ba) / max(dot(ba, ba), 1e-9), 0.0, 1.0);
+        return vec2f(length(pa - ba * k), k);
+    }
+
+    // ---------- The scene ----------
+    // Laid out as the Wallpaper Engine scene: a 3840x2160 canvas (y down),
+    // the snowy valley behind, Elaina and her broom in front. Every layer is
+    // read from its own @image; the masks say where the wind moves things.
+
+    const SCENE: vec2f=vec2f(3840.0, 2160.0);
+    const BG_POS: vec2f=vec2f(-130.0, -95.0);      // top left of the 4100x2350 valley
+    const BG_SIZE: vec2f=vec2f(4100.0, 2350.0);
+    const CHAR_POS: vec2f=vec2f(1855.5, 596.0);    // top left of Elaina, 1952x1589
+    const CHAR_SIZE: vec2f=vec2f(1952.0, 1589.0);
+    const BROOM_POS: vec2f=vec2f(1511.5, 1294.0);  // top left of the broom, 1938x897
+    const BROOM_SIZE: vec2f=vec2f(1938.0, 897.0);
+    const SUN: vec2f=vec2f(2043.0, 751.0);         // the bright spot in the clouds
+
+    // The cast picture holds Elaina (1952x1589) above the broom (1100x509).
+    fn castChar(uv: vec2f) ->vec4f {
+        let v=clamp(uv.y, 0.0, 1.0) * (1588.0 / 2098.0);
+        return sunbird_image_cast(vec2f(uv.x, v));
+    }
+
+    fn castBroom(uv: vec2f) ->vec4f {
+        let p=vec2f(uv.x * (1100.0 / 1952.0), (1590.0 + clamp(uv.y, 0.0, 1.0) * 507.0) / 2098.0);
+        return sunbird_image_cast(p);
+    }
+
+    // The masks picture (1994x1800): hair and cape waves (RGB) and the shake
+    // (R, right of them) for Elaina, the cloud flow (RG) and depth (B) for the
+    // valley, the sway for the broom.
+    fn maskWaves(uv: vec2f) ->vec3f {
+        let c=clamp(uv, vec2f(0.0), vec2f(1.0));
+        return sunbird_image_masks(c * vec2f(975.0 / 1994.0, 793.0 / 1800.0)).rgb;
+    }
+
+    fn maskShake(uv: vec2f) ->f32 {
+        let c=clamp(uv, vec2f(0.0), vec2f(1.0));
+        return sunbird_image_masks(vec2f((976.0 + c.x * 975.0) / 1994.0, c.y * 793.0 / 1800.0)).r;
+    }
+
+    fn maskValley(uv: vec2f) ->vec3f {
+        let c=clamp(uv, vec2f(0.0), vec2f(1.0));
+        return sunbird_image_masks(vec2f(c.x * 1024.0 / 1994.0, (794.0 + c.y * 586.0) / 1800.0)).rgb;
+    }
+
+    fn maskBroom(uv: vec2f) ->f32 {
+        let c=clamp(uv, vec2f(0.0), vec2f(1.0));
+        return sunbird_image_masks(vec2f((1025.0 + c.x * 968.0) / 1994.0, (794.0 + c.y * 447.0) / 1800.0)).r;
+    }
+
+    // How many window pixels one canvas pixel takes.
+    fn sceneScale() ->f32 {
+        return max(sunbird.resolution.x / SCENE.x, sunbird.resolution.y / SCENE.y);
+    }
+
+    // Where a window pixel falls on the scene canvas, in canvas pixels.
+    fn scenePoint(px: vec2f) ->vec2f {
+        let scale=sceneScale();
+        let visible=sunbird.resolution / (SCENE * scale);
+        let cx=clamp(sunbird.param.focus_x, visible.x * 0.5, 1.0 - visible.x * 0.5);
+        let uv=(px - 0.5 * sunbird.resolution) / (SCENE * scale) + vec2f(cx, 0.5);
+        return uv * SCENE;
+    }
+
+    // The mouse, -1..1 from the middle of the window.
+    fn mouseLean() ->vec2f {
+        return clamp(sunbird.mouse / max(sunbird.resolution, vec2f(1.0)) * 2.0 - 1.0, vec2f(-1.0), vec2f(1.0));
+    }
+
+    // Gusts: the wind rises now and then, 0 when calm, about 1 at a gust's peak.
+    // Big gusts, like the wallpaper's: one every 20 to 30 seconds, five
+    // seconds long, from the left (her hair streams to the right). x is how
+    // strong it blows now (0 to 1), y how far it has pushed things so far, so
+    // snow and mist speed up and slow down without ever jumping.
+    const GUST_EVERY: f32=26.0;
+    const GUST_LONG: f32=5.0;
+
+    fn bigGust(time: f32) ->vec2f {
+        let cycle=floor(time / GUST_EVERY);
+        let start=cycle * GUST_EVERY+hash21(vec2f(cycle, 31.0)) * (GUST_EVERY - GUST_LONG - 1.0);
+        let u=clamp((time - start) / GUST_LONG, 0.0, 1.0);
+        let s=sin(PI * u);
+        let pushed=GUST_LONG * (u * 0.5 - sin(2.0 * PI * u) / (4.0 * PI));
+        return vec2f(s * s, cycle * GUST_LONG * 0.5 + pushed) * min(sunbird.param.wind, 1.0) * weatherAt(skyHour()).z;
+    }
+
+    fn gust(time: f32) ->f32 {
+        let a=max(sin(time * 0.21) * sin(time * 0.083 + 1.3), 0.0);
+        return a * a * 2.2;
+    }
+
+    // ---------- Light through the day ----------
+    // k and c grade the valley (k * colour + c: the snowy haze of the
+    // wallpaper), sun is the veiled sun or moon, snow the flakes, haze the mist.
+
+    struct Look {
+        k: vec3f,
+        c: vec3f,
+        sun: vec3f,
+        snow: vec3f,
+        haze: vec3f,
+    }
+
+    fn mixLook(a: Look, b: Look, t: f32) ->Look {
+        return Look(mix(a.k, b.k, t), mix(a.c, b.c, t), mix(a.sun, b.sun, t), mix(a.snow, b.snow, t), mix(a.haze, b.haze, t));
+    }
+
+    fn lookAt(h: f32) ->Look {
+        let night=Look(vec3f(0.30, 0.36, 0.56), vec3f(0.015, 0.025, 0.07), vec3f(0.30, 0.40, 0.70), vec3f(0.62, 0.70, 0.88), vec3f(0.12, 0.16, 0.30));
+        let dawn=Look(vec3f(0.80, 0.70, 0.74), vec3f(0.30, 0.24, 0.33), vec3f(1.00, 0.74, 0.80), vec3f(1.00, 0.92, 0.96), vec3f(0.90, 0.78, 0.86));
+        let day=Look(vec3f(0.895, 0.797, 0.63), vec3f(0.341, 0.346, 0.41), vec3f(1.00, 1.00, 1.00), vec3f(1.00, 1.00, 1.00), vec3f(0.86, 0.90, 0.96));
+        let noon=Look(vec3f(0.88, 0.74, 0.62), vec3f(0.38, 0.30, 0.30), vec3f(1.00, 0.70, 0.52), vec3f(1.00, 0.93, 0.88), vec3f(0.95, 0.80, 0.74));
+        let dusk=Look(vec3f(0.52, 0.52, 0.74), vec3f(0.10, 0.10, 0.22), vec3f(0.55, 0.42, 0.70), vec3f(0.80, 0.80, 0.95), vec3f(0.36, 0.36, 0.58));
+
+        if (h < 5.0) {
+            return night;
+        }
+
+        if (h < 6.5) {
+            return mixLook(night, dawn, smoothstep(5.0, 6.5, h));
+        }
+
+        if (h < 9.5) {
+            return mixLook(dawn, day, smoothstep(6.5, 9.5, h));
+        }
+
+        if (h < 15.5) {
+            return day;
+        }
+
+        if (h < 17.3) {
+            return mixLook(day, noon, smoothstep(15.5, 17.3, h));
+        }
+
+        if (h < 19.5) {
+            return mixLook(noon, dusk, smoothstep(17.3, 19.5, h));
+        }
+
+        if (h < 21.5) {
+            return mixLook(dusk, night, smoothstep(19.5, 21.5, h));
+        }
+
+        return night;
+    }
+
+    // The hour shown: the clock, or a fixed one picked in the settings.
+    fn skyHour() ->f32 {
+        let pick=sunbird.param.sky_time;
+
+        if (pick==1u) {
+            return 13.0;
+        }
+
+        if (pick==2u) {
+            return 17.3;
+        }
+
+        if (pick==3u) {
+            return 19.6;
+        }
+
+        if (pick==4u) {
+            return 0.0;
+        }
+
+        if (pick==5u) {
+            return 6.6;
+        }
+
+        return sunbird.date.w / 3600.0;
+    }
+
+    // The weather through the day: x snowfall, y wind, z gusts, w birds.
+    // A calm dawn with birds about, snow through the day, a storm in the
+    // afternoon, then it settles down for the night.
+    fn weatherAt(h: f32) ->vec4f {
+        let night=vec4f(0.7, 0.6, 0.2, 0.0);
+        let dawn=vec4f(0.35, 0.35, 0.0, 1.0);
+        let day=vec4f(1.0, 1.0, 0.45, 0.0);
+        let storm=vec4f(1.7, 1.7, 1.0, 0.0);
+        let evening=vec4f(0.9, 0.85, 0.35, 0.0);
+
+        if (h < 4.5) {
+            return night;
+        }
+
+        if (h < 5.5) {
+            return mix(night, dawn, smoothstep(4.5, 5.5, h));
+        }
+
+        if (h < 8.5) {
+            return dawn;
+        }
+
+        if (h < 10.0) {
+            return mix(dawn, day, smoothstep(8.5, 10.0, h));
+        }
+
+        if (h < 13.5) {
+            return day;
+        }
+
+        if (h < 14.5) {
+            return mix(day, storm, smoothstep(13.5, 14.5, h));
+        }
+
+        if (h < 17.5) {
+            return storm;
+        }
+
+        if (h < 19.0) {
+            return mix(storm, evening, smoothstep(17.5, 19.0, h));
+        }
+
+        if (h < 21.0) {
+            return evening;
+        }
+
+        if (h < 22.0) {
+            return mix(evening, night, smoothstep(21.0, 22.0, h));
+        }
+
+        return night;
+    }
+
+    // The wind now: the setting times the weather.
+    fn windNow() ->f32 {
+        return sunbird.param.wind * weatherAt(skyHour()).y;
+    }
+
+    // 1 at night, 0 by day: stars, valley lights and shooting stars.
+    fn darkness(h: f32) ->f32 {
+        return clamp(1.0 - smoothstep(5.0, 6.8, h) + smoothstep(18.6, 20.0, h), 0.0, 1.0);
+    }
+
+    // ---------- Layers ----------
+
+    // The valley, its clouds drifting along the flow mask.
+    fn valley(p: vec2f, time: f32, wind: f32) ->vec3f {
+        let lean=mouseLean();
+        var uv=(p - BG_POS) / BG_SIZE;
+        let m=maskValley(uv);
+        // nearer parts (darker depth) follow the mouse a little more
+        uv -=lean * vec2f(0.006, 0.004) * (1.4 - m.b);
+        let flow=(m.rg - vec2f(0.5)) * 2.0;
+        let speed=0.035 * (0.6 + 0.4 * wind);
+        let t1=fract(time * speed);
+        let t2=fract(time * speed + 0.5);
+        let reach=vec2f(0.05, 0.015);
+        // the lower valley ripples in the wind, like her hair
+        let wt=time + bigGust(time).y * 1.6;
+        let low=smoothstep(0.42, 0.75, uv.y);
+        let d1=vec2f(cos(0.35), sin(0.35));
+        let d2=vec2f(cos(-0.5), sin(-0.5));
+        var ripple=d1 * sin(dot(uv, d1) * 38.0 - wt * 2.2) + d2 * sin(dot(uv, d2) * 61.0 - wt * 3.1) * 0.6;
+        ripple *=0.0011 * wind * low;
+        let a=uv - flow * reach * t1 + ripple;
+        let b=uv - flow * reach * t2 + ripple;
+        let w=abs(0.5 - t1) * 2.0;
+        return mix(sunbird_image_valley(a).rgb, sunbird_image_valley(b).rgb, w);
+    }
+
+    // Town lights in the valley at night: the warm specks of the picture.
+    fn townLights(raw: vec3f, p: vec2f, time: f32) ->vec3f {
+        let warm=smoothstep(0.02, 0.16, raw.r - raw.b) * smoothstep(0.25, 0.55, raw.r);
+        let id=floor(p / 24.0);
+        let tw=0.75+0.25 * sin(time * (1.0 + 2.0 * hash21(id)) + hash21(id + vec2f(3.0)) * 30.0);
+        return vec3f(1.0, 0.72, 0.42) * warm * tw;
+    }
+
+    // Elaina in the wind: three sets of waves where the masks allow, and a slow
+    // lift and fall of her hat and shoulders. The wind setting and the gusts
+    // make them stronger.
+    fn elaina(p: vec2f, clockTime: f32, blow: f32) ->vec4f {
+        let time=clockTime + bigGust(clockTime).y * 1.6;
+        let lean=mouseLean();
+        var uv=(p - CHAR_POS + lean * vec2f(46.0, 26.0)) / CHAR_SIZE;
+
+        if (any(uv < vec2f(-0.02)) || uv.x > 1.02) {
+            return vec4f(0.0);
+        }
+
+        // Below the picture, the rock goes on down to the window's edge.
+        if (uv.y > 0.998) {
+            return castChar(vec2f(uv.x, 0.998));
+        }
+
+        let m=maskWaves(uv);
+        let w1=vec2f(cos(2.639), sin(2.639));
+        let w2=vec2f(cos(-1.268), sin(-1.268));
+        let w3=vec2f(cos(0.593), sin(0.593));
+        var off=vec2f(0.0);
+        off +=w1 * sin(dot(uv, w1) * 22.27 + time * 5.0) * m.r;
+        off +=w2 * sin(dot(uv, w2) * 31.19 + time * 4.43) * m.g;
+        off +=w3 * sin(dot(uv, w3) * 5.21 + time * 3.39) * m.b;
+        uv +=off * 0.0026 * blow;
+        uv.y +=sin(time * 1.1) * 0.0022 * maskShake(uv) * (0.5 + 0.5 * blow);
+        return castChar(uv);
+    }
+
+    // The broom, its bristles swaying.
+    fn broom(p: vec2f, clockTime: f32, blow: f32) ->vec4f {
+        let time=clockTime + bigGust(clockTime).y * 1.6;
+        let lean=mouseLean();
+        var uv=(p - BROOM_POS + lean * vec2f(46.0, 26.0)) / BROOM_SIZE;
+
+        if (any(uv < vec2f(-0.02)) || any(uv > vec2f(1.02))) {
+            return vec4f(0.0);
+        }
+
+        let m=maskBroom(uv);
+        uv +=vec2f(0.0, sin(time * 1.6 + uv.x * 3.0) * 0.006 * m * blow);
+        return castBroom(uv);
+    }
+
+    // The open sky above the mountains.
+    fn skyMask(p: vec2f) ->f32 {
+        let v=(p.y - BG_POS.y) / BG_SIZE.y;
+        return 1.0 - smoothstep(0.30, 0.46, v);
+    }
+
+    // Mist: banks drifting over the valley and the horizon, with the wind.
+    fn mist(p: vec2f, time: f32, wind: f32) ->f32 {
+        let v=p.y / SCENE.y;
+        let drift=vec2f(-time * (0.010 + 0.012 * wind) - bigGust(time).y * 0.12 * wind, time * 0.002);
+        let n=fbm(p / vec2f(900.0, 380.0) + drift);
+        let n2=fbm(p / vec2f(420.0, 210.0) + drift * 1.7 + vec2f(5.2, 1.3));
+        let band=smoothstep(0.28, 0.42, v) * (1.0 - 0.45 * smoothstep(0.75, 1.0, v));
+        let top=(1.0 - smoothstep(0.05, 0.30, v)) * 0.45;
+        return clamp((band + top) * smoothstep(0.30, 0.85, n * 0.7 + n2 * 0.5), 0.0, 1.0);
+    }
+
+    // The veiled sun (or moon) glowing through the clouds, with soft rays.
+    fn sunGlow(p: vec2f, time: f32) ->f32 {
+        let d=(p - SUN) / vec2f(1500.0, 900.0);
+        let r=length(d);
+        let glow=exp(-r * r * 9.0) * 0.55 + exp(-r * r * 60.0) * 0.35;
+        let ang=atan2(d.y, d.x);
+        let rays=smoothstep(0.45, 0.85, fbm(vec2f(ang * 5.0, time * 0.04)));
+        let breathe=0.85+0.15 * sin(time * 0.3);
+        return (glow + rays * exp(-r * 3.0) * 0.22 * step(0.0, d.y + 0.25)) * breathe;
+    }
+
+    // A few birds crossing the sky now and then, in a loose V.
+    fn birds(p: vec2f, time: f32) ->f32 {
+        let period=70.0;
+        let cycle=floor(time / period);
+        let start=cycle * period+hash21(vec2f(cycle, 11.0)) * 25.0;
+        let age=time - start;
+        let dur=34.0;
+
+        if (age < 0.0 || age > dur) {
+            return 0.0;
+        }
+
+        let prog=age / dur;
+        let h=hash22(vec2f(cycle, 4.0));
+        let head=vec2f(mix(4100.0, -300.0, prog), 260.0 + 360.0 * h.x + sin(prog * 5.0 + h.y * 6.0) * 60.0);
+        let px=1.0 / sceneScale();
+        var a=0.0;
+
+        for (var i=0; i < 7; i +=1) {
+            let fi=f32(i);
+            let side=select(-1.0, 1.0, (i & 1)==1);
+            let row=floor((fi + 1.0) * 0.5);
+            let jitter=(hash22(vec2f(fi, cycle)) - vec2f(0.5)) * vec2f(40.0, 30.0);
+            let c=head+vec2f(row * 70.0, side * row * 38.0) + jitter;
+            let size=16.0+6.0 * hash21(vec2f(fi, 2.0));
+            let flap=sin(time * (7.0 + hash21(vec2f(fi, 9.0)) * 3.0) + fi * 1.7);
+            let tipL=c + vec2f(-size, -size * 0.55 * flap);
+            let tipR=c + vec2f(size, -size * 0.55 * flap);
+            let midL=c + vec2f(-size * 0.45, -size * 0.25 - size * 0.25 * flap);
+            let midR=c + vec2f(size * 0.45, -size * 0.25 - size * 0.25 * flap);
+            var d=segDist(p, c, midL).x;
+            d=min(d, segDist(p, midL, tipL).x);
+            d=min(d, segDist(p, c, midR).x);
+            d=min(d, segDist(p, midR, tipR).x);
+            let w=max(2.2, 1.1 * px);
+            a=max(a, 1.0 - smoothstep(w * 0.5, w * 1.3, d));
+        }
+
+        let fade=smoothstep(0.0, 0.06, prog) * (1.0 - smoothstep(0.94, 1.0, prog));
+        return a * fade * 0.75;
+    }
+
+    fn stars(q: vec2f, time: f32) ->f32 {
+        var s=0.0;
+
+        for (var i=0; i < 2; i +=1) {
+            let fi=f32(i);
+            let sc=90.0+fi * 80.0;
+            let g=q * sc;
+            let id=floor(g);
+            let fr=fract(g) - vec2f(0.5);
+            let h=hash22(id + vec2f(fi * 31.0));
+
+            if (h.x > 0.30 - fi * 0.1) {
+                continue;
+            }
+
+            let offs=(hash22(id + vec2f(7.0, 3.0)) - vec2f(0.5)) * 0.6;
+            let d=length(fr - offs);
+            let tw=0.6+0.4 * sin(time * (0.7 + h.y * 2.0) + h.x * 50.0);
+            s+=(1.0 - smoothstep(0.0, 0.12, d)) * tw * (0.5 + 0.5 * h.y);
+        }
+
+        return s;
+    }
+
+    // Falling snow in four layers, the nearest big and soft. Returns how much
+    // of the flake colour covers this pixel.
+    fn snowfall(px: vec2f, time: f32, wind: f32, amount: f32) ->f32 {
+        let res=sunbird.resolution;
+        let lean=mouseLean();
+        let g=gust(time);
+        let big=bigGust(time);
+        var a=0.0;
+
+        for (var i=0; i < 4; i +=1) {
+            let fi=f32(i);
+            let cells=mix(30.0, 7.0, fi / 3.0);               // across the window's height
+            let fall=mix(0.05, 0.16, fi / 3.0);               // window heights per second
+            let depth=0.6+0.4 * fi / 3.0;
+            let drift=(0.02 + 0.05 * wind) * depth;
+            var uv=px / res.y + lean * 0.006 * (fi + 1.0);
+            uv -=vec2f(drift, fall) * time;
+            uv.x -=big.y * 0.45 * wind * depth;
+            uv.x +=sin(uv.y * 3.0 + time * 0.5 + fi * 1.7) * 0.012 * (1.0 + g);
+            let gp=uv * cells+vec2f(fi * 13.1, fi * 7.7);
+            let id=floor(gp);
+            let fr=fract(gp) - vec2f(0.5);
+            let h=hash22(id);
+
+            if (h.x > amount * (0.10 + 0.06 * fi)) {
+                continue;
+            }
+
+            let o=(hash22(id + vec2f(3.3, 8.1)) - vec2f(0.5)) * 0.5;
+            let wob=vec2f(sin(time * (1.0 + h.y) + h.x * 20.0), cos(time * 0.8 + h.y * 9.0)) * 0.08;
+            // streaks along the wind while a gust blows
+            let stretch=1.0+min(big.x * wind * (1.5 + fi), 2.6);
+            let fd=fr - o - wob;
+            let d=length(vec2f(fd.x / stretch, fd.y));
+            let r=mix(0.06, 0.13, h.y) * mix(1.0, 0.8, fi / 3.0) / sqrt(stretch);
+            let soft=mix(0.25, 0.85, fi / 3.0);                // near flakes out of focus
+            let alpha=mix(0.85, 0.45, fi / 3.0);
+            a=max(a, (1.0 - smoothstep(r * (1.0 - soft), r, d)) * alpha);
+        }
+
+        return a;
+    }
+
+    // ---------- Notifications ----------
+    // By night, shooting stars. By day the sky is too bright for them, so a
+    // witch's trail of magic sweeps across it instead, in clear colours.
+
+    // One shooting star, `age` seconds after it started. q: picture coords with
+    // x scaled by the picture's aspect, so streaks aren't squashed.
+    fn shootingStar(q: vec2f, age: f32, seed: f32, aspect: f32, big: f32) ->f32 {
+        let dur=0.9+0.5 * big;
+
+        if (age < 0.0 || age > dur) {
+            return 0.0;
+        }
+
+        let prog=age / dur;
+        let h=hash22(vec2f(seed, 4.2));
+        let startP=vec2f((0.18 + 0.16 * h.x) * aspect, 0.04 + 0.16 * h.y);
+        let ang=-0.15+0.3 * hash21(vec2f(seed, 9.7));
+        let base=normalize(vec2f(-0.8, 0.6));
+        let mdir=vec2f(base.x * cos(ang) - base.y * sin(ang), base.x * sin(ang) + base.y * cos(ang));
+        let headP=startP+mdir * prog * (0.30 + 0.12 * big);
+        let tailP=headP - mdir * (0.10 + 0.08 * big) * min(prog * 3.0, 1.0);
+        let sd=segDist(q, tailP, headP);
+        let d=sd.x;
+        let k=sd.y;
+        let w=(0.0009 + 0.0011 * k) * (1.0 + big);
+        let streak=(1.0 - smoothstep(w * 0.4, w, d)) * k * k;
+        let glw=exp(-d * d / (w * w * 12.0)) * k * 0.35;
+        let headGlow=exp(-dot(q - headP, q - headP) / (w * w * 40.0)) * 0.6;
+        return (streak + glw + headGlow) * sin(prog * PI);
+    }
+
+    // Where the magic trail is at `t` (0 to 1): a wide arc across the sky.
+    fn trailPath(t: f32, seed: f32, aspect: f32) ->vec2f {
+        let h=hash22(vec2f(seed, 2.7));
+        let a=vec2f((0.08 + 0.10 * h.x) * aspect, 0.10 + 0.10 * h.y);
+        let c=vec2f((0.92 - 0.10 * h.y) * aspect, 0.06 + 0.12 * h.x);
+        let b=vec2f(0.5 * aspect, 0.30 + 0.06 * h.y);
+        let u=1.0 - t;
+        return u * u * a + 2.0 * u * t * b + t * t * c;
+    }
+
+    // The trail `age` seconds after it started: x is its colour's cover, y a
+    // white sparkle on top.
+    fn magicTrail(q: vec2f, age: f32, seed: f32, aspect: f32, big: f32) ->vec2f {
+        let dur=2.2+0.8 * big;
+
+        if (age < 0.0 || age > dur) {
+            return vec2f(0.0);
+        }
+
+        let prog=age / dur;
+        let head=smoothstep(0.0, 0.8, prog);
+        let len=0.35;
+        let fade=1.0 - smoothstep(0.65, 1.0, prog);
+        var best=vec2f(1e3, 0.0);
+        var prev=trailPath(head, seed, aspect);
+
+        for (var i=1; i <=16; i +=1) {
+            let t=max(head - f32(i) / 16.0 * len, 0.0);
+            let cur=trailPath(t, seed, aspect);
+            let sd=segDist(q, prev, cur);
+
+            if (sd.x < best.x) {
+                best=vec2f(sd.x, (f32(i) - 1.0 + sd.y) / 16.0);
+            }
+
+            prev=cur;
+        }
+
+        // 0 at the head, 1 at the end of the tail
+        let along=best.y;
+        let w=(0.005 + 0.008 * (1.0 - along)) * (1.0 + 0.5 * big);
+        let core=exp(-best.x * best.x / (w * w * 0.35)) * (1.0 - along);
+        let halo=exp(-best.x * best.x / (w * w * 4.0)) * (1.0 - along) * 0.45;
+        // sparkles left behind, twinkling
+        let g=q * 140.0;
+        let id=floor(g);
+        let hs=hash22(id + vec2f(seed));
+        let sp=fract(g) - vec2f(0.5) - (hs - vec2f(0.5)) * 0.5;
+        let star=max(1.0 - smoothstep(0.0, 0.06, abs(sp.x) * 4.0 + abs(sp.y)), 1.0 - smoothstep(0.0, 0.06, abs(sp.y) * 4.0 + abs(sp.x)));
+        let near=1.0 - smoothstep(w * 1.5, w * 4.0, best.x);
+        let tw=0.5+0.5 * sin(clock() * 12.0 + hs.x * 40.0);
+        let sparkle=star * near * step(0.72, hs.y) * tw * (1.0 - along * 0.5);
+        let hp=trailPath(head, seed, aspect);
+        let headGlow=exp(-dot(q - hp, q - hp) / (w * w * 3.0)) * (1.0 - smoothstep(0.75, 0.95, prog));
+        return vec2f(clamp(core + halo, 0.0, 1.0), sparkle + headGlow) * fade;
+    }
+
+    fn clock() ->f32 {
+        return sunbird.time;
+    }
+
+    // ---------- Kept between frames ----------
+    // Row 0 keeps a few numbers: pixel 0 the last plugin ping and the age of
+    // its effect, pixel 1 the same for messages anywhere (so a busy server
+    // shows one every few seconds, not a blur of them), pixel 2 where the
+    // mouse was. Below that, snowflakes the mouse stirs up, falling with the
+    // wind.
+
+    // How long since the last frame, from the clock kept in `b` (mod 64).
+    fn latch(old: vec4f, value: f32, gap: f32, first: bool) ->vec4f {
+        let tm=sunbird.time % 64.0;
+
+        if (first) {
+            return vec4f(value, 99.0, tm, 0.0);
+        }
+
+        let dt=(tm - old.b + 64.0) % 64.0;
+        var age=min(old.g + dt, 99.0);
+        var seed=old.a;
+
+        if (value !=old.r && age > gap) {
+            age=0.0;
+            seed=value;
+        }
+
+        return vec4f(value, age, tm, seed);
+    }
+
+    @fragment fn state(@builtin(position) pos: vec4f) ->@location(0) vec4f {
+        let first=sunbird.frame < 0.5;
+        let ix=vec2i(pos.xy);
+
+        if (ix.y==0) {
+            let old=sunbird_texel(ix);
+
+            if (ix.x==0) {
+                return latch(old, round(sunbird.param.ping), 2.5, first);
+            }
+
+            if (ix.x==1) {
+                return latch(old, sunbird.messages % 1024.0, 4.0, first);
+            }
+
+            if (ix.x==2) {
+                return vec4f(sunbird.mouse, 0.0, 0.0);
+            }
+
+            return vec4f(0.0);
+        }
+
+        if (ix.y < 3) {
+            return vec4f(0.0);
+        }
+
+        let sc=max(sunbird.scale, 1.0);
+        var old=0.0;
+
+        if (!first) {
+            // read from up and upwind, so the flakes fall and drift
+            let wind=windNow() * (1.0 + gust(sunbird.time) * 0.5 + bigGust(sunbird.time).x * 4.0);
+            old=sunbird_buffer(pos.xy - vec2f(0.55 * wind * sc, 0.9 * sc)).r;
+            old=max(old * 0.965 - 0.003, 0.0);
+        }
+
+        let last=sunbird_texel(vec2i(2, 0)).xy;
+        let moved=select(0.0, distance(sunbird.mouse, last), !first);
+        let down=sunbird.mouse_down > 0.5;
+        let count=min(i32(moved / (5.0 * sc)), 4) + select(0, 4, down);
+        var add=0.0;
+
+        for (var i=0; i < 8; i +=1) {
+            if (i >=count) {
+                break;
+            }
+
+            let seed=vec2f(fract(sunbird.time * 13.37) * 100.0 + f32(i) * 7.3, f32(i));
+            let ang=hash21(seed) * 2.0 * PI;
+            let rad=(6.0 + 30.0 * hash21(seed + vec2f(5.0))) * sc * select(1.0, 1.8, down);
+            let c=sunbird.mouse+vec2f(cos(ang), sin(ang)) * rad;
+            let d=distance(pos.xy, c);
+            let r=(1.0 + 1.3 * hash21(seed + vec2f(2.0))) * sc;
+            add=max(add, 1.0 - smoothstep(r * 0.4, r, d));
+        }
+
+        return vec4f(max(old, add * sunbird.param.mouse_snow), 0.0, 0.0, 1.0);
+    }
+
+    // ---------- Putting it together ----------
+
+    @fragment fn main(@builtin(position) pos: vec4f) ->@location(0) vec4f {
+
+        let time=sunbird.time;
+        let p=scenePoint(pos.xy);
+        let uv=p / SCENE;
+        let aspect=SCENE.x / SCENE.y;
+        let q=vec2f(uv.x * aspect, uv.y);
+        let wind=windNow();
+        let gustNow=bigGust(time);
+        let blow=wind * (1.0 + gust(time) * 0.45 + gustNow.x * 1.4);
+
+        let hour=skyHour();
+        let weather=weatherAt(hour);
+        let look=lookAt(hour);
+        let dark=darkness(hour);
+        let sky=skyMask(p);
+
+        // the valley in the snowy light of the hour
+        let raw=valley(p, time, wind);
+        var col=raw * look.k + look.c;
+        col+=townLights(raw, p, time) * dark * (1.0 - sky) * 0.9;
+        col+=vec3f(0.92, 0.94, 1.0) * stars(q, time) * sky * dark * 0.45;
+        col+=look.sun * sunGlow(p, time) * sunbird.param.mist * 0.3;
+        let fog=mist(p, time, wind) * sunbird.param.mist;
+        col=mix(col, look.haze, fog * 0.55);
+        // mist streaming low over the valley
+        let push=bigGust(time).y;
+        let low=smoothstep(0.48, 0.78, uv.y);
+        let s1=fbm(vec2f(p.x / 1400.0 - time * 0.05 * wind - push * 0.15, p.y / 110.0));
+        let s2=fbm(vec2f(p.x / 600.0 - time * 0.09 * wind - push * 0.25, p.y / 260.0 + 4.0));
+        let streams=smoothstep(0.18, 0.5, s1 * s2 * 1.6) * low;
+        col=mix(col, look.haze, streams * 0.45 * min(wind, 1.6) * sunbird.param.mist);
+        col=mix(col, look.haze * 0.55, birds(p, time) * (1.0 - dark) * weather.w * sunbird.param.birds);
+
+        // Elaina and her broom, in the same light but standing out of it
+        let ek=mix(vec3f(1.0), look.k, 0.55);
+        let ec=look.c * 0.15;
+        let b=broom(p, time, blow);
+        col=mix(col, mix(b.rgb * ek * vec3f(0.80, 0.88, 1.0) + ec, look.haze, 0.12), b.a);
+        let e=elaina(p, time, blow);
+        col=mix(col, e.rgb * ek + ec, e.a);
+        // a little mist drifting in front of the rock
+        col=mix(col, look.haze, fog * 0.18 * smoothstep(0.75, 1.0, uv.y));
+
+        // snow
+        let flakes=snowfall(pos.xy, time, wind, sunbird.param.snow * weather.x);
+        col=mix(col, look.snow, flakes * 0.9);
+
+        col *=sunbird.param.brightness;
+
+        // Frosted glass behind the text: a deep icy blue under the channel and
+        // member lists, lighter in the middle so the art stays visible. 
+        let sc=max(sunbird.scale, 1.0);
+        let leftW=360.0 * sc;
+        let rightW=280.0 * sc;
+        let side=max(1.0 - smoothstep(leftW - 30.0 * sc, leftW + 10.0 * sc, pos.x),
+            smoothstep(sunbird.resolution.x - rightW - 10.0 * sc, sunbird.resolution.x - rightW + 30.0 * sc, pos.x));
+        // in the chat, lighter towards the right where the lines end
+        let across=clamp((pos.x - leftW) / max(sunbird.resolution.x - leftW - rightW, 1.0), 0.0, 1.0);
+        let chat=sunbird.param.chat_shade * mix(1.0, 0.6, smoothstep(0.35, 1.0, across));
+        let shade=mix(chat, sunbird.param.side_shade, side);
+        col=col * (1.0 - shade) + vec3f(0.12, 0.19, 0.34) * shade * 0.45;
+
+        // notifications
+        let mode=sunbird.param.messages;
+        let ping=sunbird_texel(vec2i(0, 0));
+        let anywhere=sunbird_texel(vec2i(1, 0));
+        var msgAge=1e6;
+        var msgSeed=0.0;
+
+        if (mode==0u) {
+            msgAge=ping.g;
+            msgSeed=ping.a;
+        }
+
+        if (mode==1u) {
+            msgAge=anywhere.g;
+            msgSeed=anywhere.a;
+        }
+
+        let alerts=sunbird.param.alerts;
+        let dmAge=select(1e6, sunbird.dm, alerts > 0.5);
+        let mnAge=select(1e6, sunbird.mention, alerts > 0.5);
+        let dmSeed=floor((time - dmAge) * 10.0) + 0.5;
+        let mnSeed=floor((time - mnAge) * 10.0) + 0.25;
+        let ns=sky * (1.0 - shade * 0.4);
+
+        // by night: shooting stars, pale blue, pink, and a big golden one
+        if (dark > 0.01) {
+            var shoot=vec3f(0.0);
+            shoot+=vec3f(0.80, 0.90, 1.00) * shootingStar(q, msgAge, msgSeed, aspect, 0.0);
+            shoot+=vec3f(1.00, 0.70, 0.85) * shootingStar(q, dmAge, dmSeed, aspect, 0.4);
+            shoot+=vec3f(1.00, 0.82, 0.40) * shootingStar(q, mnAge, mnSeed, aspect, 1.0) * 1.3;
+            // and the odd one on its own
+            let period=18.0;
+            let cycle=floor(time / period);
+            let start=cycle * period+hash21(vec2f(cycle, 2.0)) * (period - 2.0);
+            shoot+=vec3f(0.85, 0.92, 1.0) * shootingStar(q, time - start, cycle + 0.75, aspect, 0.0) * 0.6;
+            col+=shoot * ns * dark;
+        }
+
+        // by day: a trail of magic, blue, lilac, and a big pink one
+        if (dark < 0.99) {
+            let day=(1.0 - dark) * (1.0 - shade * 0.3);
+            let tm=magicTrail(q, msgAge, msgSeed, aspect, 0.0);
+            col=mix(col, vec3f(0.30, 0.52, 0.88), tm.x * 0.85 * day);
+            col+=vec3f(1.0) * tm.y * day;
+            let td=magicTrail(q, dmAge, dmSeed, aspect, 0.4);
+            col=mix(col, vec3f(0.62, 0.42, 0.88), td.x * 0.85 * day);
+            col+=vec3f(1.0) * td.y * day;
+            let tn=magicTrail(q, mnAge, mnSeed, aspect, 1.0);
+            col=mix(col, vec3f(0.90, 0.33, 0.58), tn.x * 0.9 * day);
+            col+=vec3f(1.0, 0.95, 0.98) * tn.y * day;
+        }
+
+        // snowflakes stirred up by the mouse
+        if (pos.y >=3.0) {
+            let dust=sunbird_texel(vec2i(pos.xy)).r;
+            col=mix(col, mix(look.snow, vec3f(0.85, 0.93, 1.0), 0.4), clamp(dust, 0.0, 1.0) * 0.9);
+        }
+
+        return vec4f(clamp(col, vec3f(0.0), vec3f(1.0)), 1.0);
+    }
+}

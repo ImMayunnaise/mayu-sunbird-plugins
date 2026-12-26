@@ -45,10 +45,19 @@ To update, install the new file the same way: it replaces the old one.
 
 | Theme | Works on |
 |---|---|
+| [Elaina - Skyward](themes/elaina-skyward): Elaina on her broom above a snowy valley, animated: wind in her hair and cape, falling snow, mist, gusts, birds, and light and weather that follow the time of day | 🖥️ PC |
 | [Elaina - Skyward (phone)](themes/elaina-skyward-phone.theme.css): icy night blue, sky blue text and the pink of Elaina's ribbon | 📱 Phone |
 
-Phones only take a theme's colors (no pictures or layout). To install one, in **Sunbird > Themes**
-import its raw link:
+**Elaina - Skyward (PC)** needs the [shader-background](https://github.com/sunbird-tools/plugins) plugin
+(allow its native code when Sunbird asks). In **Sunbird > Themes**, import this ZIP from its link:
+`https://github.com/ImMayunnaise/majo-atelier/releases/latest/download/elaina-skyward.zip`
+Its settings (snow, mist, wind, frosted glass, colors…) are under the theme's ⚙️. The wallpaper is by
+[夜莺Night](https://steamcommunity.com/sharedfiles/filedetails/?id=3302695207) on Wallpaper Engine, from
+art by あずーる Azure, and is shared here with 夜莺Night's permission.
+Pair it with [Elaina Sky](elaina-sky) to have message effects only for the server you have open.
+
+Phones only take a theme's colors (no pictures or layout). To install the phone one, in **Sunbird > Themes**
+import its raw link (it updates itself when a new version comes out):
 `https://raw.githubusercontent.com/ImMayunnaise/majo-atelier/main/themes/elaina-skyward-phone.theme.css`
 
 <p>
